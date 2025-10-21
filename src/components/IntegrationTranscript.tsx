@@ -69,83 +69,76 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
 
   return (
     <div className="mt-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow-sm">
-      {/* Header */}
+      {/* Header - Single Line Layout */}
       <div 
-        className="p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-100 dark:border-gray-700"
+        className="px-4 py-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-100 dark:border-gray-700"
         onClick={() => toggleTranscriptCollapse(transcript.id)}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {transcript.isCollapsed ? (
               <ChevronRight className="h-4 w-4 text-gray-500" />
             ) : (
               <ChevronDown className="h-4 w-4 text-gray-500" />
             )}
-            <div className="flex items-center gap-2">
-              <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200">
-                🔗 Simulated Integration Transcript
-              </h4>
-              <Badge variant="outline" className="text-xs px-2 py-0.5">
-                {transcript.webhooks.length} webhook{transcript.webhooks.length !== 1 ? 's' : ''}
-              </Badge>
-            </div>
-          </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-            {transcript.planName}
+            <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200">
+              🔗 Simulated Integration Transcript
+            </h4>
+            <Badge variant="outline" className="text-xs px-2 py-0.5">
+              {transcript.webhooks.length} webhook{transcript.webhooks.length !== 1 ? 's' : ''}
+            </Badge>
+            <span className="text-xs text-gray-500 dark:text-gray-400">•</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{transcript.planName}</span>
           </div>
         </div>
       </div>
 
       {/* Content */}
       {!transcript.isCollapsed && (
-        <div className="p-4 space-y-4">
+        <div className="p-4 space-y-3">
           {transcript.webhooks.map((webhook, index) => (
             <div 
               key={webhook.id}
-              className="bg-gray-50 dark:bg-gray-700/30 border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden"
+              className="border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden"
             >
-              {/* Webhook Header */}
-              <div className="px-4 py-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-600">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Badge className={`text-xs font-medium px-2 py-1 ${getMethodColor(webhook.method)}`}>
-                      {webhook.method}
-                    </Badge>
-                    <code className="text-sm font-mono text-gray-700 dark:text-gray-300 font-medium">
-                      {webhook.endpoint}
-                    </code>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge 
-                      variant="outline" 
-                      className={`text-xs font-medium px-2 py-1 ${getStatusColor(webhook.status)}`}
-                    >
-                      {getStatusIcon(webhook.status)}
-                      <span className="ml-1.5 capitalize">{webhook.status}</span>
-                    </Badge>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 w-7 p-0 hover:bg-gray-100 dark:hover:bg-gray-700"
-                      onClick={() => copyToClipboard(webhook)}
-                      title="Copy JSON payload"
-                    >
-                      {copiedWebhookId === webhook.id ? (
-                        <CheckCircle className="h-4 w-4 text-green-500" />
-                      ) : (
-                        <Copy className="h-4 w-4 text-gray-500" />
-                      )}
-                    </Button>
-                  </div>
+              {/* Webhook Header - Compact Single Line */}
+              <div className="px-3 py-2 bg-gray-50 dark:bg-gray-700/30 border-b border-gray-200 dark:border-gray-600">
+                <div className="flex items-center gap-2">
+                  <Badge className={`text-xs font-medium px-2 py-0.5 ${getMethodColor(webhook.method)}`}>
+                    {webhook.method}
+                  </Badge>
+                  <code className="text-xs font-mono text-gray-700 dark:text-gray-300">
+                    {webhook.endpoint}
+                  </code>
+                  <Badge 
+                    variant="outline" 
+                    className={`text-xs font-medium px-2 py-0.5 ${getStatusColor(webhook.status)}`}
+                  >
+                    {getStatusIcon(webhook.status)}
+                    <span className="ml-1 capitalize">{webhook.status}</span>
+                  </Badge>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="h-6 w-6 p-0 ml-auto hover:bg-gray-100 dark:hover:bg-gray-600"
+                    onClick={() => copyToClipboard(webhook)}
+                    title="Copy JSON payload"
+                  >
+                    {copiedWebhookId === webhook.id ? (
+                      <CheckCircle className="h-3 w-3 text-green-500" />
+                    ) : (
+                      <Copy className="h-3 w-3 text-gray-500" />
+                    )}
+                  </Button>
                 </div>
               </div>
 
               {/* JSON Payload */}
-              <div className="px-4 py-3">
-                <div className="bg-gray-100 dark:bg-gray-900 rounded-md p-3 text-xs font-mono text-gray-700 dark:text-gray-300 overflow-x-auto">
+              <div className="px-3 py-2">
+                <div className="bg-gray-100 dark:bg-gray-900 rounded p-2 text-xs font-mono text-gray-700 dark:text-gray-300 overflow-x-auto">
                   <pre className="whitespace-pre-wrap">{JSON.stringify(webhook.payload, null, 2)}</pre>
                 </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 mt-2 flex items-center gap-1">
+                <div className="text-xs text-gray-500 dark:text-gray-400 mt-1 flex items-center gap-1">
                   <Clock className="h-3 w-3" />
                   {webhook.timestamp.toLocaleTimeString()}
                 </div>
@@ -153,30 +146,25 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
             </div>
           ))}
 
-          {/* Simulate ACK Button */}
-          {!transcript.hasAcknowledged && (
-            <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+          {/* Footer Actions */}
+          <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
+            {!transcript.hasAcknowledged ? (
               <Button
                 size="sm"
                 variant="outline"
                 onClick={() => simulateDownstreamAck(transcript.id)}
-                className="text-xs font-medium px-4 py-2 h-8"
+                className="text-xs font-medium px-3 py-1.5 h-7"
               >
-                <Send className="h-3 w-3 mr-2" />
+                <Send className="h-3 w-3 mr-1.5" />
                 Simulate downstream ACK
               </Button>
-            </div>
-          )}
-
-          {/* Success Note */}
-          {transcript.hasAcknowledged && (
-            <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 font-medium">
-                <CheckCircle className="h-4 w-4" />
+            ) : (
+              <div className="flex items-center gap-2 text-xs text-green-600 dark:text-green-400 font-medium">
+                <CheckCircle className="h-3 w-3" />
                 <span>All webhooks acknowledged by downstream systems</span>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
     </div>
