@@ -17,30 +17,30 @@ export function OpsBoard() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'ON_TIME':
-        return 'border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 text-green-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-green-400/50 bg-green-500/20 text-green-100 shadow-sm hover:shadow-md transition-all duration-200';
       case 'DELAYED':
-        return 'border-amber-200 bg-gradient-to-r from-amber-50 to-yellow-50 text-amber-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-amber-400/50 bg-amber-500/20 text-amber-100 shadow-sm hover:shadow-md transition-all duration-200';
       case 'CNL':
-        return 'border-red-200 bg-gradient-to-r from-red-50 to-rose-50 text-red-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-red-400/50 bg-red-500/20 text-red-100 shadow-sm hover:shadow-md transition-all duration-200';
       case 'DIVERTED':
-        return 'border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-blue-400/50 bg-blue-500/20 text-blue-100 shadow-sm hover:shadow-md transition-all duration-200';
       default:
-        return 'border-gray-200 bg-gradient-to-r from-gray-50 to-slate-50 text-gray-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-gray-400/50 bg-gray-500/20 text-gray-100 shadow-sm hover:shadow-md transition-all duration-200';
     }
   };
 
   const getAlertSeverityColor = (severity: string) => {
     switch (severity) {
       case 'critical':
-        return 'border-red-200 bg-gradient-to-r from-red-50 to-rose-50 text-red-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-red-400/50 bg-red-500/20 text-red-100 shadow-sm hover:shadow-md transition-all duration-200';
       case 'high':
-        return 'border-amber-200 bg-gradient-to-r from-amber-50 to-yellow-50 text-amber-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-amber-400/50 bg-amber-500/20 text-amber-100 shadow-sm hover:shadow-md transition-all duration-200';
       case 'medium':
-        return 'border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-blue-400/50 bg-blue-500/20 text-blue-100 shadow-sm hover:shadow-md transition-all duration-200';
       case 'low':
-        return 'border-gray-200 bg-gradient-to-r from-gray-50 to-slate-50 text-gray-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-gray-400/50 bg-gray-500/20 text-gray-100 shadow-sm hover:shadow-md transition-all duration-200';
       default:
-        return 'border-gray-200 bg-gradient-to-r from-gray-50 to-slate-50 text-gray-800 shadow-sm hover:shadow-md transition-all duration-200';
+        return 'border-gray-400/50 bg-gray-500/20 text-gray-100 shadow-sm hover:shadow-md transition-all duration-200';
     }
   };
 
@@ -60,19 +60,19 @@ export function OpsBoard() {
   };
 
   return (
-    <div className="h-full bg-gradient-to-br from-gray-50/50 to-white dark:from-gray-900/50 dark:to-gray-950 p-6 overflow-y-auto">
+    <div className="h-full p-6 overflow-y-auto">
       <div className="space-y-8">
         {/* Modern Header */}
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-500 to-sky-400 bg-clip-text text-transparent">
                 Unified Operations Dashboard
               </h1>
               <ExplainerCard position="inline" />
             </div>
-            <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            <p className="text-sm text-stratosphere-secondary mt-2 flex items-center gap-2">
+              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
               Integrated view via Stratosphere data layer • Simulation • Dummy Data
             </p>
           </div>
@@ -95,8 +95,8 @@ export function OpsBoard() {
         {disruptions.length > 0 && (
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200">Active Disruptions</h2>
-              <Badge variant="outline" className="bg-red-50 border-red-200 text-red-700">
+              <h2 className="text-xl font-semibold text-white">Active Disruptions</h2>
+              <Badge variant="outline" className="bg-red-500/20 border-red-400/50 text-red-100">
                 {disruptions.length} Active
               </Badge>
             </div>
@@ -115,15 +115,15 @@ export function OpsBoard() {
                     </div>
                     <div>
                       <div className="flex items-center gap-3 mb-1">
-                        <span className="font-semibold text-sm">{disruption.note}</span>
+                        <span className="font-semibold text-sm text-white">{disruption.note}</span>
                         <Badge 
                           variant="outline" 
-                          className="text-xs rounded-full border-current"
+                          className="text-xs rounded-full border-white/30 bg-white/20 text-white"
                         >
                           {disruption.kind}
                         </Badge>
                       </div>
-                      <div className="text-xs text-muted-foreground font-mono">
+                      <div className="text-xs text-white font-mono">
                         Flight: {disruption.flightId}
                       </div>
                     </div>
@@ -147,7 +147,7 @@ export function OpsBoard() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="text-xs h-8 px-3 rounded-full hover:bg-white/80 transition-all duration-200"
+                      className="text-xs h-8 px-3 rounded-full hover:bg-white/80 transition-all duration-200 text-white"
                     >
                       ✓ Resolve
                     </Button>
@@ -161,8 +161,8 @@ export function OpsBoard() {
         {/* Flight Grid */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200">Flight Status</h2>
-            <Badge variant="outline" className="bg-blue-50 border-blue-200 text-blue-700">
+            <h2 className="text-xl font-semibold text-white">Flight Status</h2>
+            <Badge variant="outline" className="bg-blue-500/20 border-blue-400/50 text-blue-100">
               {flights.length} Flights
             </Badge>
           </div>
@@ -181,7 +181,7 @@ export function OpsBoard() {
                       {flight.tail}
                     </PlaceholderField>
                   </div>
-                  <div className="text-xs text-muted-foreground font-medium">Aircraft</div>
+                  <div className="text-xs text-white font-medium">Aircraft</div>
                 </div>
                 
                 <div className="col-span-2">
@@ -190,7 +190,7 @@ export function OpsBoard() {
                       {flight.route}
                     </PlaceholderField>
                   </div>
-                  <div className="text-xs text-muted-foreground font-medium">Route</div>
+                  <div className="text-xs text-white font-medium">Route</div>
                 </div>
                 
                 <div className="col-span-1">
@@ -199,7 +199,7 @@ export function OpsBoard() {
                       {new Date(flight.etd).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                     </PlaceholderField>
                   </div>
-                  <div className="text-xs text-muted-foreground font-medium">ETD</div>
+                  <div className="text-xs text-white font-medium">ETD</div>
                 </div>
                 
                 <div className="col-span-1">
@@ -213,7 +213,7 @@ export function OpsBoard() {
                           {flight.assignedCrewIds.length}
                         </PlaceholderField>
                       </div>
-                      <div className="text-xs text-muted-foreground">Crew</div>
+                      <div className="text-xs text-white">Crew</div>
                     </div>
                   </div>
                 </div>

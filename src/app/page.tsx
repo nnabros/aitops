@@ -3,8 +3,10 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 export default function Home() {
   return (
-    <ErrorBoundary>
-      <ThreePaneLayout />
-    </ErrorBoundary>
+    <div className="stratosphere-theme min-h-screen">
+      <ErrorBoundary>
+        <ThreePaneLayout />
+      </ErrorBoundary>
+    </div>
   );
 }

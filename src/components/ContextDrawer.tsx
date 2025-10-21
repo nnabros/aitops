@@ -106,40 +106,40 @@ export function ContextDrawer() {
     <div
         ref={drawerRef}
         className={clsx(
-          'fixed top-12 right-0 h-[calc(100vh-3rem)] bg-gradient-to-br from-white to-gray-50/50 dark:from-gray-900 dark:to-gray-950/50 border-l border-gray-200 dark:border-gray-700 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-in-out z-50',
+          'fixed top-12 right-0 h-[calc(100vh-3rem)] glass-panel-strong border-l border-white/20 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-in-out z-50',
           drawerOpen ? 'translate-x-0' : 'translate-x-full'
         )}
         style={{ width: drawerWidth }}
     >
       {/* Resize Handle */}
       <div
-        className="absolute left-0 top-0 w-1 h-full bg-transparent hover:bg-blue-400 cursor-col-resize transition-colors duration-200"
+        className="absolute left-0 top-0 w-1 h-full bg-transparent hover:bg-purple-400 cursor-col-resize transition-colors duration-200"
         onMouseDown={(e) => {
           e.preventDefault();
           setIsResizing(true);
         }}
       >
-        <div className="absolute left-0 top-1/2 transform -translate-y-1/2 w-3 h-8 bg-blue-400 rounded-r opacity-0 hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+        <div className="absolute left-0 top-1/2 transform -translate-y-1/2 w-3 h-8 bg-purple-400 rounded-r opacity-0 hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
           <GripVertical className="h-4 w-4 text-white" />
         </div>
       </div>
       <div className="h-full flex flex-col">
         {/* Modern Header */}
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-white/80 to-gray-50/80 dark:from-gray-900/80 dark:to-gray-950/80 backdrop-blur-sm">
+        <div className="p-6 border-b border-white/20 bg-white/10 backdrop-blur-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3">
               <div className={clsx(
-                'w-10 h-10 bg-gradient-to-br rounded-full flex items-center justify-center text-lg shadow-sm',
+                'w-10 h-10 bg-stratosphere-accent rounded-full flex items-center justify-center text-lg shadow-sm',
                 getTypeAccent(payload.type)
               )}>
                 <span className="text-white">{getTypeIcon(payload.type)}</span>
               </div>
               <div>
-                <h3 className="font-bold text-base text-gray-800 dark:text-gray-200">{payload.title}</h3>
+                <h3 className="font-bold text-base text-stratosphere-primary">{payload.title}</h3>
                 <div className="flex items-center gap-2 mt-1">
                   <Badge 
                     variant="outline" 
-                    className="text-xs rounded-full border-current"
+                    className="text-xs rounded-full border-white/30 bg-white/20 text-white"
                   >
                     {payload.type.toUpperCase()}
                   </Badge>

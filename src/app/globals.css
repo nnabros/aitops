@@ -112,6 +112,84 @@
   --sidebar-ring: oklch(0.553 0.013 58.071);
 }
 
+/* Stratosphere Theme */
+.stratosphere-theme {
+  background: radial-gradient(ellipse at top left, #4C1D95 0%, #1E1B4B 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.stratosphere-theme::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(76, 29, 149, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(30, 27, 75, 0.08) 0%, transparent 50%);
+  animation: stratosphereFloat 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes stratosphereFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+  66% {
+    transform: translateY(5px) rotate(-1deg);
+  }
+}
+
+/* Glass Panel Components */
+.glass-panel {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+.glass-panel-strong {
+  @apply bg-white/15 backdrop-blur-lg border border-white/30;
+}
+
+.glass-panel-subtle {
+  @apply bg-white/5 backdrop-blur-sm border border-white/10;
+}
+
+/* Stratosphere Color Palette */
+.text-stratosphere-primary {
+  @apply text-white;
+}
+
+.text-stratosphere-secondary {
+  @apply text-gray-200;
+}
+
+.text-stratosphere-accent {
+  @apply text-purple-200;
+}
+
+.bg-stratosphere-accent {
+  @apply bg-gradient-to-r from-purple-600 to-sky-400;
+}
+
+.border-stratosphere-accent {
+  @apply border-purple-500/30;
+}
+
+/* Button Styles */
+.btn-stratosphere {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 text-gray-100 hover:bg-white/20 hover:border-white/30 transition-all duration-300;
+}
+
+.btn-stratosphere-primary {
+  @apply bg-gradient-to-r from-purple-600 to-sky-400 text-white hover:from-purple-700 hover:to-sky-500 transition-all duration-300;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

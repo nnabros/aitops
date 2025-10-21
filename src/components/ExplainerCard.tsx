@@ -15,8 +15,8 @@ export function ExplainerCard({ position = 'fixed' }: ExplainerCardProps) {
 
   if (!isOpen) {
     const buttonClass = position === 'fixed' 
-      ? "fixed top-16 right-4 z-50 h-10 w-10 p-0 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg"
-      : "h-8 w-8 p-0 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-sm";
+      ? "fixed top-16 right-4 z-50 h-10 w-10 p-0 btn-stratosphere-primary rounded-full shadow-lg"
+      : "h-8 w-8 p-0 btn-stratosphere-primary rounded-full shadow-sm";
     
     return (
       <Button
@@ -32,12 +32,12 @@ export function ExplainerCard({ position = 'fixed' }: ExplainerCardProps) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-lg bg-white dark:bg-gray-900 border-2 border-blue-200 dark:border-blue-800 shadow-2xl">
-        <CardHeader className="pb-4">
+    <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-6">
+      <Card className="w-full max-w-2xl glass-panel-strong border-2 border-white/30 shadow-2xl">
+        <CardHeader className="pb-2 bg-gradient-to-r from-purple-600/20 to-sky-400/20">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-xl font-bold text-blue-900 dark:text-blue-100 flex items-center gap-2">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+            <CardTitle className="text-lg font-bold text-white flex items-center gap-2">
+              <div className="w-6 h-6 bg-stratosphere-accent rounded-lg flex items-center justify-center text-white font-bold text-xs">
                 S
               </div>
               What Stratosphere Enables
@@ -46,44 +46,44 @@ export function ExplainerCard({ position = 'fixed' }: ExplainerCardProps) {
               variant="ghost"
               size="sm"
               onClick={() => setIsOpen(false)}
-              className="h-8 w-8 p-0 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              className="h-6 w-6 p-0 btn-stratosphere"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3 w-3" />
             </Button>
           </div>
         </CardHeader>
         
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-3 p-4">
           {/* Key Benefits */}
-          <div className="space-y-3">
-            <div className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                <span className="text-green-600 dark:text-green-400 text-sm font-bold">✓</span>
+          <div className="space-y-2">
+            <div className="flex items-start gap-2">
+              <div className="w-4 h-4 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="text-green-200 text-xs font-bold">✓</span>
               </div>
               <div>
-                <p className="font-medium text-gray-900 dark:text-gray-100">
+                <p className="text-sm text-white">
                   Unify flight, crew, tail, and maintenance data into one decision surface
                 </p>
               </div>
             </div>
             
-            <div className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                <span className="text-blue-600 dark:text-blue-400 text-sm font-bold">✓</span>
+            <div className="flex items-start gap-2">
+              <div className="w-4 h-4 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="text-blue-200 text-xs font-bold">✓</span>
               </div>
               <div>
-                <p className="font-medium text-gray-900 dark:text-gray-100">
+                <p className="text-sm text-white">
                   Integrate with your sources via adapters or APIs
                 </p>
               </div>
             </div>
             
-            <div className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                <span className="text-purple-600 dark:text-purple-400 text-sm font-bold">✓</span>
+            <div className="flex items-start gap-2">
+              <div className="w-4 h-4 bg-purple-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="text-purple-200 text-xs font-bold">✓</span>
               </div>
               <div>
-                <p className="font-medium text-gray-900 dark:text-gray-100">
+                <p className="text-sm text-white">
                   Compose custom workflows (chat + visuals) for your ops
                 </p>
               </div>
@@ -91,95 +91,95 @@ export function ExplainerCard({ position = 'fixed' }: ExplainerCardProps) {
           </div>
 
           {/* Integration Diagram */}
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-            <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-3 text-center text-sm">
+          <div className="glass-panel rounded-lg p-3">
+            <h4 className="font-semibold text-white mb-2 text-center text-sm">
               Integration Architecture
             </h4>
             
-            <div className="space-y-3">
+            <div className="space-y-2">
               {/* Source Systems */}
               <div className="text-center">
-                <div className="flex justify-center items-center gap-2 mb-2">
-                  <div className="bg-white dark:bg-gray-700 rounded p-2 shadow-sm border">
-                    <div className="text-xs font-bold text-gray-700 dark:text-gray-300">FIDS</div>
+                <div className="flex justify-center items-center gap-2 mb-1">
+                  <div className="glass-panel-subtle rounded p-2 shadow-sm">
+                    <div className="text-xs font-bold text-white">FIDS</div>
                   </div>
-                  <div className="bg-white dark:bg-gray-700 rounded p-2 shadow-sm border">
-                    <div className="text-xs font-bold text-gray-700 dark:text-gray-300">Crew</div>
+                  <div className="glass-panel-subtle rounded p-2 shadow-sm">
+                    <div className="text-xs font-bold text-white">Crew</div>
                   </div>
-                  <div className="bg-white dark:bg-gray-700 rounded p-2 shadow-sm border">
-                    <div className="text-xs font-bold text-gray-700 dark:text-gray-300">Maint</div>
+                  <div className="glass-panel-subtle rounded p-2 shadow-sm">
+                    <div className="text-xs font-bold text-white">Maint</div>
                   </div>
-                  <div className="bg-white dark:bg-gray-700 rounded p-2 shadow-sm border">
-                    <div className="text-xs font-bold text-gray-700 dark:text-gray-300">Weather</div>
+                  <div className="glass-panel-subtle rounded p-2 shadow-sm">
+                    <div className="text-xs font-bold text-white">Weather</div>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Your Existing Systems</p>
+                <p className="text-xs text-gray-200">Your Existing Systems</p>
               </div>
 
               {/* Arrows */}
               <div className="flex justify-center">
                 <div className="flex flex-col items-center">
-                  <div className="text-2xl text-blue-600 dark:text-blue-400">↓</div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">APIs & Adapters</p>
+                  <div className="text-xl text-purple-300">↓</div>
+                  <p className="text-xs text-gray-200">APIs & Adapters</p>
                 </div>
               </div>
 
               {/* Stratosphere Layer */}
               <div className="text-center">
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-3 shadow-lg">
+                <div className="bg-stratosphere-accent rounded-lg p-2 shadow-lg">
                   <div className="flex items-center justify-center gap-2 text-white">
-                    <div className="w-5 h-5 bg-white/20 rounded flex items-center justify-center">
+                    <div className="w-4 h-4 bg-white/20 rounded flex items-center justify-center">
                       <span className="text-white font-bold text-xs">S</span>
                     </div>
                     <span className="font-bold text-sm">Stratosphere Data Layer</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Unified Integration Platform</p>
+                <p className="text-xs text-gray-200">Unified Integration Platform</p>
               </div>
 
               {/* Arrow */}
               <div className="flex justify-center">
                 <div className="flex flex-col items-center">
-                  <div className="text-2xl text-blue-600 dark:text-blue-400">↓</div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Real-time Processing</p>
+                  <div className="text-xl text-purple-300">↓</div>
+                  <p className="text-xs text-gray-200">Real-time Processing</p>
                 </div>
               </div>
 
               {/* Conversational Cockpit */}
               <div className="text-center">
-                <div className="bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg p-3 shadow-lg">
+                <div className="bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg p-2 shadow-lg">
                   <div className="flex items-center justify-center gap-2 text-white">
                     <span className="text-sm">💬</span>
                     <span className="font-bold text-sm">Conversational Cockpit</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Unified Operations Interface</p>
+                <p className="text-xs text-gray-200">Unified Operations Interface</p>
               </div>
             </div>
           </div>
 
           {/* Demo Notice */}
-          <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+          <div className="bg-amber-500/20 border border-amber-400/30 rounded p-2">
             <div className="flex items-center gap-2">
-              <span className="text-amber-600 dark:text-amber-400 text-sm">⚠️</span>
-              <p className="text-xs text-amber-800 dark:text-amber-200 font-medium">
+              <span className="text-amber-200 text-sm">⚠️</span>
+              <p className="text-xs text-amber-100">
                 This is a demonstration using simulated data. No real operational systems are connected.
               </p>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex justify-end gap-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+          <div className="flex justify-end gap-2 pt-2 border-t border-white/20">
             <Button
               variant="outline"
               onClick={() => setIsOpen(false)}
-              className="text-sm"
+              className="btn-stratosphere text-xs h-7 px-3"
             >
               Got it
             </Button>
             <Button
               onClick={() => setIsOpen(false)}
-              className="bg-blue-600 hover:bg-blue-700 text-white text-sm"
+              className="btn-stratosphere-primary text-xs h-7 px-3"
             >
               Start Exploring
             </Button>

@@ -29,67 +29,67 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
   const getStatusIcon = (status: WebhookEntry['status']) => {
     switch (status) {
       case 'pending':
-        return <Clock className="h-3.5 w-3.5 text-amber-600" />;
+        return <Clock className="h-3.5 w-3.5 text-amber-200" />;
       case 'sent':
-        return <Send className="h-3.5 w-3.5 text-blue-600" />;
+        return <Send className="h-3.5 w-3.5 text-blue-200" />;
       case 'acknowledged':
-        return <CheckCircle className="h-3.5 w-3.5 text-green-600" />;
+        return <CheckCircle className="h-3.5 w-3.5 text-green-200" />;
       default:
-        return <Clock className="h-3.5 w-3.5 text-gray-600" />;
+        return <Clock className="h-3.5 w-3.5 text-gray-200" />;
     }
   };
 
   const getStatusColor = (status: WebhookEntry['status']) => {
     switch (status) {
       case 'pending':
-        return 'bg-amber-100 text-amber-800 border-amber-200';
+        return 'bg-amber-500/30 text-amber-100 border-amber-400/50';
       case 'sent':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return 'bg-blue-500/30 text-blue-100 border-blue-400/50';
       case 'acknowledged':
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-green-500/30 text-green-100 border-green-400/50';
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return 'bg-gray-500/30 text-gray-100 border-gray-400/50';
     }
   };
 
   const getMethodColor = (method: WebhookEntry['method']) => {
     switch (method) {
       case 'POST':
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-500/30 text-green-100';
       case 'PUT':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-500/30 text-blue-100';
       case 'PATCH':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-yellow-500/30 text-yellow-100';
       case 'DELETE':
-        return 'bg-red-100 text-red-800';
+        return 'bg-red-500/30 text-red-100';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-gray-500/30 text-gray-100';
     }
   };
 
   return (
-    <div className="mt-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow-sm">
+    <div className="mt-4 glass-panel rounded-lg shadow-sm">
       {/* Header - Multi-line Layout */}
       <div 
-        className="px-4 py-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-100 dark:border-gray-700"
+        className="px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors border-b border-white/20"
         onClick={() => toggleTranscriptCollapse(transcript.id)}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             {transcript.isCollapsed ? (
-              <ChevronRight className="h-4 w-4 text-gray-500" />
+              <ChevronRight className="h-4 w-4 text-stratosphere-secondary" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-gray-500" />
+              <ChevronDown className="h-4 w-4 text-stratosphere-secondary" />
             )}
             <div>
-              <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200">
+              <h4 className="font-semibold text-sm text-stratosphere-primary">
                 🔗 Simulated Integration Transcript
               </h4>
               <div className="flex items-center gap-2 mt-1">
-                <Badge variant="outline" className="text-xs px-2 py-0.5">
+                <Badge variant="outline" className="text-xs px-2 py-0.5 bg-white/20 border-white/30 text-white">
                   {transcript.webhooks.length} webhook{transcript.webhooks.length !== 1 ? 's' : ''}
                 </Badge>
-                <span className="text-xs text-gray-500 dark:text-gray-400">{transcript.planName}</span>
+                <span className="text-xs text-stratosphere-secondary">{transcript.planName}</span>
               </div>
             </div>
           </div>
@@ -102,28 +102,28 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
           {transcript.webhooks.map((webhook, index) => (
             <div 
               key={webhook.id}
-              className="border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden"
+              className="glass-panel-subtle rounded-lg overflow-hidden"
             >
               {/* Webhook Header - Two Line Layout */}
-              <div className="px-3 py-2 bg-gray-50 dark:bg-gray-700/30 border-b border-gray-200 dark:border-gray-600">
+              <div className="px-3 py-2 bg-white/5 border-b border-white/20">
                 <div className="flex items-center gap-2 mb-1">
                   <Badge className={`text-xs font-medium px-2 py-0.5 ${getMethodColor(webhook.method)}`}>
                     {webhook.method}
                   </Badge>
-                  <code className="text-xs font-mono text-gray-700 dark:text-gray-300">
+                  <code className="text-xs font-mono text-stratosphere-primary">
                     {webhook.endpoint}
                   </code>
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-6 w-6 p-0 ml-auto hover:bg-gray-100 dark:hover:bg-gray-600"
+                    className="h-6 w-6 p-0 ml-auto btn-stratosphere"
                     onClick={() => copyToClipboard(webhook)}
                     title="Copy JSON payload"
                   >
                     {copiedWebhookId === webhook.id ? (
-                      <CheckCircle className="h-3 w-3 text-green-500" />
+                      <CheckCircle className="h-3 w-3 text-green-200" />
                     ) : (
-                      <Copy className="h-3 w-3 text-gray-500" />
+                      <Copy className="h-3 w-3 text-gray-200" />
                     )}
                   </Button>
                 </div>

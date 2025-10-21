@@ -47,15 +47,15 @@ export function TopBar() {
 
 
   return (
-    <div className="h-12 bg-background border-b border-border flex items-center justify-between px-4">
+    <div className="glass-panel-subtle border-b border-white/20 flex items-center justify-between px-6 py-3 relative z-20">
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2">
-          <div className="w-6 h-6 bg-primary rounded flex items-center justify-center text-primary-foreground text-xs font-bold">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-stratosphere-accent rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-lg">
             S
           </div>
-          <span className="font-semibold text-sm">Stratosphere DoO Integration Demo</span>
+          <span className="font-semibold text-lg text-stratosphere-primary">Stratosphere DoO Integration Demo</span>
         </div>
-        <Badge variant="outline" className="text-xs">
+        <Badge variant="outline" className="text-xs bg-white/20 border-white/30 text-white">
           Simulation • Dummy Data • No Operational Use
         </Badge>
       </div>
@@ -67,14 +67,14 @@ export function TopBar() {
             variant="ghost"
             size="sm"
             onClick={showDrawer}
-            className="h-8 w-8 p-0"
+            className="h-8 w-8 p-0 btn-stratosphere"
             title="Show context drawer"
           >
             <PanelRight className="h-4 w-4" />
           </Button>
         )}
-        <ClientOnly fallback={<div className="text-sm text-muted-foreground">Loading...</div>}>
-          <div className="text-sm text-muted-foreground">
+        <ClientOnly fallback={<div className="text-sm text-stratosphere-secondary">Loading...</div>}>
+          <div className="text-sm text-stratosphere-secondary font-mono">
             {currentTime ? `${formatDate(currentTime)} • ${formatTime(currentTime)}` : 'Loading...'}
           </div>
         </ClientOnly>
@@ -82,7 +82,7 @@ export function TopBar() {
           variant="ghost"
           size="sm"
           onClick={toggleTheme}
-          className="h-8 w-8 p-0"
+          className="h-8 w-8 p-0 btn-stratosphere"
         >
           {theme === 'light' ? '🌙' : '☀️'}
         </Button>

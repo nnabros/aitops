@@ -146,17 +146,17 @@ export function ChatPane() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-background border-r border-border">
+    <div className="flex flex-col h-full">
       {/* Modern Header with Gradient */}
-      <div className="p-4 border-b border-border bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 flex-shrink-0">
-        <h2 className="font-semibold text-sm text-blue-900 dark:text-blue-100">Stratosphere Integration Assistant</h2>
-        <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+      <div className="p-6 border-b border-white/20 bg-gradient-to-r from-purple-600/10 to-sky-400/10 flex-shrink-0">
+        <h2 className="font-semibold text-lg text-stratosphere-primary">Stratosphere Integration Assistant</h2>
+        <p className="text-sm text-stratosphere-secondary mt-1">
           Explore unified operations through integrated systems
         </p>
       </div>
 
       {/* Modern Suggestion Chips */}
-      <div className="p-3 border-b border-border bg-gray-50/50 dark:bg-gray-900/20 flex-shrink-0">
+      <div className="p-4 border-b border-white/20 bg-white/5 flex-shrink-0">
         <div className="flex flex-wrap gap-2">
           {[
             "we lost FO on AC302",
@@ -171,7 +171,7 @@ export function ChatPane() {
               variant="outline"
               size="sm"
               onClick={() => setCurrentInput(suggestion)}
-              className="text-xs rounded-full border-blue-200 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-800 dark:hover:border-blue-700 dark:hover:bg-blue-950/20 transition-all duration-200"
+              className="text-xs rounded-full btn-stratosphere"
             >
               {suggestion}
             </Button>
@@ -180,7 +180,7 @@ export function ChatPane() {
       </div>
 
       {/* Modern Chat Messages with Auto-scroll */}
-      <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-gradient-to-b from-gray-50/30 to-white dark:from-gray-900/30 dark:to-gray-950">
+      <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 space-y-4">
         {conversation.map((message) => (
           <div key={message.id} className="space-y-3">
             <div
@@ -190,21 +190,21 @@ export function ChatPane() {
               )}
             >
               {message.role === 'assistant' && (
-                <Avatar className="h-8 w-8 ring-2 ring-blue-100 dark:ring-blue-900">
-                  <AvatarFallback className="text-xs bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold">AI</AvatarFallback>
+                <Avatar className="h-8 w-8 ring-2 ring-purple-400/30">
+                  <AvatarFallback className="text-xs bg-stratosphere-accent text-white font-semibold">AI</AvatarFallback>
                 </Avatar>
               )}
               <div
                 className={clsx(
                   'max-w-[80%] rounded-2xl px-4 py-3 text-sm shadow-sm transition-all duration-200',
                   message.role === 'user'
-                    ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-br-md'
-                    : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-bl-md hover:shadow-md'
+                    ? 'bg-stratosphere-accent text-white rounded-br-md'
+                    : 'glass-panel rounded-bl-md hover:bg-white/20'
                 )}
               >
                 <div className={clsx(
                   'whitespace-pre-wrap',
-                  message.role === 'user' ? 'text-white' : 'text-gray-800 dark:text-gray-200'
+                  message.role === 'user' ? 'text-white' : 'text-stratosphere-primary'
                 )}>
                   {message.content}
                 </div>
@@ -248,7 +248,7 @@ export function ChatPane() {
                 )}
               </div>
               {message.role === 'user' && (
-                <Avatar className="h-8 w-8 ring-2 ring-blue-100 dark:ring-blue-900">
+                <Avatar className="h-8 w-8 ring-2 ring-purple-400/30">
                   <AvatarFallback className="text-xs bg-gradient-to-br from-green-500 to-emerald-600 text-white font-semibold">U</AvatarFallback>
                 </Avatar>
               )}
@@ -260,19 +260,19 @@ export function ChatPane() {
       </div>
 
       {/* Modern Input Area */}
-      <div className="p-4 border-t border-border bg-gradient-to-r from-gray-50/50 to-white dark:from-gray-900/20 dark:to-gray-950 flex-shrink-0">
+      <div className="p-4 border-t border-white/20 bg-white/5 flex-shrink-0">
         <form onSubmit={handleSubmit} className="flex gap-3">
           <Input
             value={currentInput}
             onChange={(e) => setCurrentInput(e.target.value)}
             placeholder="Ask about flights, crew, weather..."
-            className="flex-1 text-sm rounded-full border-gray-200 focus:border-blue-300 focus:ring-blue-200 dark:border-gray-700 dark:focus:border-blue-600 dark:focus:ring-blue-800 transition-all duration-200"
+            className="flex-1 text-sm rounded-full glass-panel border-white/20 focus:border-purple-400/50 focus:ring-purple-400/20 transition-all duration-200 text-stratosphere-primary placeholder:text-stratosphere-secondary"
           />
           <Button 
             type="submit" 
             size="sm" 
             disabled={!currentInput.trim()}
-            className="rounded-full px-6 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105"
+            className="rounded-full px-6 btn-stratosphere-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105"
           >
             Send
           </Button>

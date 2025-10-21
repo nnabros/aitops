@@ -11,11 +11,11 @@ interface SourceBadgeProps {
 }
 
 const sourceColors: Record<DataSource, string> = {
-  CrewSys: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800',
-  MRO: 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-800',
-  FlightOps: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800',
-  Weather: 'bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-900/20 dark:text-cyan-300 dark:border-cyan-800',
-  AODB: 'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-800',
+  CrewSys: 'bg-blue-500/30 text-blue-100 border-blue-400/50',
+  MRO: 'bg-purple-500/30 text-purple-100 border-purple-400/50',
+  FlightOps: 'bg-green-500/30 text-green-100 border-green-400/50',
+  Weather: 'bg-cyan-500/30 text-cyan-100 border-cyan-400/50',
+  AODB: 'bg-orange-500/30 text-orange-100 border-orange-400/50',
 };
 
 const sourceIcons: Record<DataSource, string> = {
