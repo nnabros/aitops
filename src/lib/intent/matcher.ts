@@ -143,6 +143,15 @@ export class IntentMatcher {
       case 'TEST_TRANSCRIPT':
         return this.generateTestTranscriptResponse();
       
+      case 'MAINTENANCE_HOLD':
+        return this.generateMaintenanceHoldResponse();
+      
+      case 'CUSTOMER_API_HOOK':
+        return this.generateCustomerApiHookResponse();
+      
+      case 'WEATHER_LENS_TOGGLE':
+        return this.generateWeatherLensToggleResponse();
+      
       default:
         return {
           messageText: "I didn't understand that request. Could you rephrase?",
@@ -359,6 +368,69 @@ export class IntentMatcher {
         },
       ],
       confidence: 0.95,
+    };
+  }
+
+  private generateMaintenanceHoldResponse(): IntentResponse {
+    return {
+      messageText: `🔧 **Maintenance Hold Integration Story**\n\n**MRO + Tail Integration Scenario:**\n• MRO system flags maintenance item due in 6 hours\n• Stratosphere suggests tail swap options\n• Shows simulated POST /webhooks/maint-defer-request\n\n**Integration Sources:** MRO, Tail Management\n**Webhook:** /webhooks/maint-defer-request`,
+      actions: [
+        {
+          id: 'show_maintenance_options',
+          label: 'Show Maintenance Hold Options',
+          type: 'primary',
+          action: 'maintenance_hold',
+        },
+        {
+          id: 'view_tail_swap',
+          label: 'View Tail Swap Options',
+          type: 'secondary',
+          action: 'tail_assignment',
+        },
+      ],
+      confidence: 0.95,
+    };
+  }
+
+  private generateCustomerApiHookResponse(): IntentResponse {
+    return {
+      messageText: `🔗 **Customer API Hook Integration Story**\n\n**Proprietary Source Mapping Scenario:**\n• Customer's passenger preference system triggers crew accommodation request\n• Stratosphere maps proprietary data to standard crew assignments\n• Shows simulated POST /webhooks/customer-preference-update\n\n**Integration Sources:** CustomerAPI, PassengerPrefs\n**Webhook:** /webhooks/customer-preference-update`,
+      actions: [
+        {
+          id: 'show_customer_api',
+          label: 'Show Customer API Hook',
+          type: 'primary',
+          action: 'customer_api_hook',
+        },
+        {
+          id: 'view_mapping',
+          label: 'View Source Mapping',
+          type: 'secondary',
+          action: 'view_source_mapping',
+        },
+      ],
+      confidence: 0.95,
+    };
+  }
+
+  private generateWeatherLensToggleResponse(): IntentResponse {
+    return {
+      messageText: `🌤️ **Weather Lens Toggle Integration Story**\n\n**Multi-source Weather Integration:**\n• Weather + FlightOps + CrewSys integration\n• Toggling Weather lens off limits suggestions\n• Shows how source filtering affects recommendations\n\n**Integration Sources:** Weather, FlightOps, CrewSys\n**Webhook:** /webhooks/weather-alert`,
+      actions: [
+        {
+          id: 'toggle_weather_lens',
+          label: 'Toggle Weather Lens Off',
+          type: 'primary',
+          action: 'weather_lens_toggle',
+        },
+        {
+          id: 'show_weather_integration',
+          label: 'Show Weather Integration',
+          type: 'secondary',
+          action: 'weather_integration',
+        },
+      ],
+      confidence: 0.9,
     };
   }
 }

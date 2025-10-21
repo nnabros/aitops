@@ -130,10 +130,19 @@ export function OpsBoard() {
                   </div>
                   <div className="flex flex-col items-end gap-2">
                     <div className="flex flex-wrap gap-1 justify-end">
-                      <SourceBadge source="FlightOps" size="sm" />
-                      {disruption.kind === 'WX' && <SourceBadge source="Weather" size="sm" />}
-                      {disruption.kind === 'CREW_SICK' && <SourceBadge source="CrewSys" size="sm" />}
-                      {(disruption.kind === 'MX' || disruption.kind === 'REA') && <SourceBadge source="MRO" size="sm" />}
+                      {disruption.integrationSources ? (
+                        disruption.integrationSources.map((source) => (
+                          <SourceBadge key={source} source={source} size="sm" />
+                        ))
+                      ) : (
+                        <>
+                          <SourceBadge source="FlightOps" size="sm" />
+                          {disruption.kind === 'WX' && <SourceBadge source="Weather" size="sm" />}
+                          {disruption.kind === 'CREW_SICK' && <SourceBadge source="CrewSys" size="sm" />}
+                          {(disruption.kind === 'MX' || disruption.kind === 'REA') && <SourceBadge source="MRO" size="sm" />}
+                          {disruption.kind === 'CUSTOMER_API' && <SourceBadge source="CustomerAPI" size="sm" />}
+                        </>
+                      )}
                     </div>
                     <Button
                       size="sm"

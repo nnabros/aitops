@@ -422,6 +422,109 @@ export const useOpsStore = create<OpsState>()(
               status: 'pending'
             }
           );
+        } else if (planName.toLowerCase().includes('maintenance') || planName.toLowerCase().includes('mro')) {
+          webhooks.push(
+            {
+              id: `webhook-${Date.now()}-1`,
+              method: 'POST',
+              endpoint: '/webhooks/maint-defer-request',
+              payload: {
+                tailId: 'C-GACA',
+                maintenanceItem: 'Hydraulic system check',
+                dueInHours: 6,
+                deferralRequest: {
+                  reason: 'Operational necessity',
+                  requestedDelay: 24,
+                  alternativeTail: 'C-GACB'
+                },
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 1000),
+              status: 'pending'
+            },
+            {
+              id: `webhook-${Date.now()}-2`,
+              method: 'POST',
+              endpoint: '/webhooks/tail-swap-request',
+              payload: {
+                flightId: 'AC302',
+                currentTail: 'C-GACA',
+                proposedTail: 'C-GACB',
+                swapReason: 'Maintenance deferral',
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 2000),
+              status: 'pending'
+            }
+          );
+        } else if (planName.toLowerCase().includes('customer') || planName.toLowerCase().includes('api')) {
+          webhooks.push(
+            {
+              id: `webhook-${Date.now()}-1`,
+              method: 'POST',
+              endpoint: '/webhooks/customer-preference-update',
+              payload: {
+                customerId: 'CUST-12345',
+                preferences: {
+                  crewAccommodation: 'Specific language requirements',
+                  dietaryRestrictions: 'Vegetarian meals',
+                  accessibility: 'Wheelchair assistance'
+                },
+                source: 'CustomerAPI',
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 1000),
+              status: 'pending'
+            },
+            {
+              id: `webhook-${Date.now()}-2`,
+              method: 'PATCH',
+              endpoint: '/webhooks/crew-assignment-update',
+              payload: {
+                flightId: 'AC302',
+                crewRequirements: {
+                  languageSkills: ['French', 'English'],
+                  dietaryTraining: 'Vegetarian meal service',
+                  accessibilityTraining: 'Wheelchair assistance'
+                },
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 2000),
+              status: 'pending'
+            }
+          );
+        } else if (planName.toLowerCase().includes('weather') || planName.toLowerCase().includes('lens')) {
+          webhooks.push(
+            {
+              id: `webhook-${Date.now()}-1`,
+              method: 'POST',
+              endpoint: '/webhooks/weather-alert',
+              payload: {
+                alertType: 'Thunderstorm warning',
+                affectedAirports: ['YVR'],
+                severity: 'High',
+                duration: '2-3 hours',
+                sources: ['Weather', 'FlightOps', 'CrewSys'],
+                lensStatus: 'disabled',
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 1000),
+              status: 'pending'
+            },
+            {
+              id: `webhook-${Date.now()}-2`,
+              method: 'PATCH',
+              endpoint: '/webhooks/suggestion-limits',
+              payload: {
+                lensToggle: 'weather_off',
+                limitedSuggestions: ['crew_swap', 'schedule_adjustment'],
+                excludedSuggestions: ['weather_delay', 'weather_reroute'],
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 2000),
+              status: 'pending'
+            }
+          );
         }
 
         const transcript: IntegrationTranscript = {

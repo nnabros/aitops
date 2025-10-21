@@ -106,15 +106,37 @@ export const getStaticOperationsSnapshot = (): OperationsSnapshot => {
         id: 'disruption_1',
         kind: 'WX',
         flightId: 'flight_2',
-        note: 'Fog conditions at departure airport',
-        timestamp: '2025-10-20T14:00:00.000Z'
+        note: 'YVR Weather Alert: Thunderstorms approaching departure airport - Multi-source integration (Weather + FlightOps + CrewSys)',
+        timestamp: '2025-10-20T14:00:00.000Z',
+        integrationSources: ['Weather', 'FlightOps', 'CrewSys'],
+        webhookEndpoint: '/webhooks/weather-alert'
       },
       {
         id: 'disruption_2',
         kind: 'CREW_SICK',
         flightId: 'flight_1',
-        note: 'Crew member delayed due to illness',
-        timestamp: '2025-10-20T13:30:00.000Z'
+        note: 'Crew Sick Call: Captain reported ill - CrewSys + Reserve Pool integration',
+        timestamp: '2025-10-20T13:30:00.000Z',
+        integrationSources: ['CrewSys', 'ReservePool'],
+        webhookEndpoint: '/webhooks/crew-reassign'
+      },
+      {
+        id: 'disruption_3',
+        kind: 'MX',
+        flightId: 'flight_1',
+        note: 'Maintenance Hold: MRO flags due item in 6 hours - MRO + Tail integration with tail swap options',
+        timestamp: '2025-10-20T12:45:00.000Z',
+        integrationSources: ['MRO', 'Tail'],
+        webhookEndpoint: '/webhooks/maint-defer-request'
+      },
+      {
+        id: 'disruption_4',
+        kind: 'CUSTOMER_API',
+        flightId: 'flight_2',
+        note: 'Customer API Hook: Proprietary passenger preference system triggers crew accommodation request',
+        timestamp: '2025-10-20T11:20:00.000Z',
+        integrationSources: ['CustomerAPI', 'PassengerPrefs'],
+        webhookEndpoint: '/webhooks/customer-preference-update'
       }
     ],
     history: [

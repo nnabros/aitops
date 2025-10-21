@@ -48,10 +48,12 @@ export interface Pairing {
 
 export interface Disruption {
   id: string;
-  kind: 'WX' | 'MX' | 'CREW_SICK' | 'ATC' | 'REA'; // Weather, Maintenance, Crew Sick, ATC, Regulatory
+  kind: 'WX' | 'MX' | 'CREW_SICK' | 'ATC' | 'REA' | 'CUSTOMER_API'; // Weather, Maintenance, Crew Sick, ATC, Regulatory, Customer API
   flightId: string;
   note: string;
   timestamp: string; // ISO string
+  integrationSources?: string[];
+  webhookEndpoint?: string;
 }
 
 export interface HistoryPoint {

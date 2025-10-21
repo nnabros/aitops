@@ -88,6 +88,46 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     confidence: 0.8,
   },
   {
+    keywords: ['maintenance', 'hold', 'mro', 'defer', 'tail', 'swap'],
+    synonyms: ['maintenance hold', 'mro flag', 'maintenance defer', 'tail swap options', 'show maintenance hold options'],
+    patterns: [
+      /maintenance.*hold/i,
+      /mro.*flag/i,
+      /maintenance.*defer/i,
+      /tail.*swap.*option/i,
+      /show.*maintenance.*hold.*option/i,
+      /maint.*due/i,
+    ],
+    intent: 'MAINTENANCE_HOLD',
+    confidence: 0.95,
+  },
+  {
+    keywords: ['customer', 'api', 'hook', 'proprietary', 'source', 'mapping'],
+    synonyms: ['customer api hook', 'proprietary source', 'customer integration', 'api mapping'],
+    patterns: [
+      /customer.*api.*hook/i,
+      /proprietary.*source/i,
+      /customer.*integration/i,
+      /api.*mapping/i,
+      /show.*customer.*api/i,
+    ],
+    intent: 'CUSTOMER_API_HOOK',
+    confidence: 0.95,
+  },
+  {
+    keywords: ['weather', 'lens', 'toggle', 'off', 'limit', 'suggestion'],
+    synonyms: ['weather lens off', 'toggle weather lens', 'weather integration', 'weather source'],
+    patterns: [
+      /weather.*lens.*off/i,
+      /toggle.*weather.*lens/i,
+      /weather.*integration/i,
+      /weather.*source/i,
+      /show.*weather.*integration/i,
+    ],
+    intent: 'WEATHER_LENS_TOGGLE',
+    confidence: 0.9,
+  },
+  {
     keywords: ['test', 'transcript', 'webhook'],
     synonyms: ['test transcript', 'show webhook', 'test integration'],
     patterns: [

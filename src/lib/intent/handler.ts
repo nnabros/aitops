@@ -1209,6 +1209,39 @@ export class IntentHandler {
         });
         break;
 
+      case 'maintenance_hold':
+        // Maintenance Hold integration story
+        const maintenanceTranscript = store.simulatePlan('maintenance-hold', 'Maintenance Hold: MRO + Tail Integration');
+        
+        store.addConversationMessage({
+          role: 'assistant',
+          content: `🔧 **Maintenance Hold Options Generated**\n\n**MRO Integration:** Maintenance item flagged due in 6 hours\n**Tail Swap Options:** Available aircraft with sufficient maintenance buffer\n**Integration Sources:** MRO, Tail Management\n\nSimulated webhook calls for maintenance deferral request:`,
+          transcript: maintenanceTranscript
+        });
+        break;
+
+      case 'customer_api_hook':
+        // Customer API Hook integration story
+        const customerApiTranscript = store.simulatePlan('customer-api-hook', 'Customer API Hook: Proprietary Source Mapping');
+        
+        store.addConversationMessage({
+          role: 'assistant',
+          content: `🔗 **Customer API Hook Generated**\n\n**Proprietary Integration:** Customer's passenger preference system\n**Source Mapping:** Maps proprietary data to standard crew assignments\n**Integration Sources:** CustomerAPI, PassengerPrefs\n\nSimulated webhook calls for customer preference updates:`,
+          transcript: customerApiTranscript
+        });
+        break;
+
+      case 'weather_lens_toggle':
+        // Weather Lens Toggle integration story
+        const weatherTranscript = store.simulatePlan('weather-lens-toggle', 'Weather Lens Toggle: Multi-source Integration');
+        
+        store.addConversationMessage({
+          role: 'assistant',
+          content: `🌤️ **Weather Lens Toggle Generated**\n\n**Multi-source Integration:** Weather + FlightOps + CrewSys\n**Lens Toggle:** Weather source disabled - suggestions limited\n**Integration Sources:** Weather, FlightOps, CrewSys\n\nSimulated webhook calls for weather alerts:`,
+          transcript: weatherTranscript
+        });
+        break;
+
       default:
         this.addBotMessage({
           messageText: `Processing ${actionId.replace('_', ' ')}... Please wait while I gather the information.`,
