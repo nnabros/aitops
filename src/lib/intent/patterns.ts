@@ -46,6 +46,20 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     confidence: 0.95,
   },
   {
+    keywords: ['maintenance', 'hold', 'mro', 'defer', 'tail', 'swap'],
+    synonyms: ['maintenance hold', 'mro flag', 'maintenance defer', 'tail swap options', 'show maintenance hold options'],
+    patterns: [
+      /show.*maintenance.*hold.*option/i,
+      /maintenance.*hold.*option/i,
+      /mro.*flag/i,
+      /maintenance.*defer/i,
+      /maintenance.*hold/i,
+      /tail.*swap.*option/i,
+    ],
+    intent: 'MAINTENANCE_HOLD',
+    confidence: 0.95,
+  },
+  {
     keywords: ['tail', 'aircraft', 'swap', 'assign', 'maint'],
     synonyms: ['tail swap', 'aircraft assignment', 'tail assignment', 'maintenance', 'maint'],
     patterns: [
@@ -86,20 +100,6 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     ],
     intent: 'OPS_SUMMARY',
     confidence: 0.8,
-  },
-  {
-    keywords: ['maintenance', 'hold', 'mro', 'defer', 'tail', 'swap'],
-    synonyms: ['maintenance hold', 'mro flag', 'maintenance defer', 'tail swap options', 'show maintenance hold options'],
-    patterns: [
-      /maintenance.*hold/i,
-      /mro.*flag/i,
-      /maintenance.*defer/i,
-      /tail.*swap.*option/i,
-      /show.*maintenance.*hold.*option/i,
-      /maint.*due/i,
-    ],
-    intent: 'MAINTENANCE_HOLD',
-    confidence: 0.95,
   },
   {
     keywords: ['customer', 'api', 'hook', 'proprietary', 'source', 'mapping'],
