@@ -11,6 +11,24 @@ import type {
 } from '@/lib/seed';
 
 // Extended types for the store
+export interface WebhookEntry {
+  id: string;
+  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  endpoint: string;
+  payload: Record<string, any>;
+  timestamp: Date;
+  status: 'pending' | 'sent' | 'acknowledged';
+}
+
+export interface IntegrationTranscript {
+  id: string;
+  planId: string;
+  planName: string;
+  webhooks: WebhookEntry[];
+  isCollapsed: boolean;
+  hasAcknowledged: boolean;
+}
+
 export interface ConversationMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -19,6 +37,7 @@ export interface ConversationMessage {
   suggestions?: string[];
   hasDetails?: boolean;
   planId?: string; // Reference to applied plan
+  transcript?: IntegrationTranscript;
 }
 
 export interface AppliedPlan {
@@ -70,8 +89,12 @@ export interface OpsState {
   setDrawerWidth: (width: number) => void;
   addConversationMessage: (message: Omit<ConversationMessage, 'id' | 'timestamp'>) => void;
   addDisruption: (disruption: Omit<Disruption, 'id'>) => void;
+  addAppliedPlan: (plan: AppliedPlan) => void;
   updateFlightStatus: (flightId: string, status: Flight['status']) => void;
   updateCrewAssignment: (crewId: string, pairingId: string | null) => void;
+  simulatePlan: (planId: string, planName: string) => IntegrationTranscript;
+  toggleTranscriptCollapse: (transcriptId: string) => void;
+  simulateDownstreamAck: (transcriptId: string) => void;
   
   // Selectors
   getAtRiskConnections: () => Flight[];
@@ -157,6 +180,9 @@ export const useOpsStore = create<OpsState>()(
         
         if (!plan) return;
 
+        // Generate transcript for the plan
+        const transcript = get().simulatePlan(planId, plan.name);
+
         // Apply the plan changes
         set((state) => {
           const newState = { ...state };
@@ -191,10 +217,20 @@ export const useOpsStore = create<OpsState>()(
           const updatedPlans = newState.appliedPlans.map(p => 
             p.id === planId ? { ...p, status: 'applied' as const } : p
           );
+
+          // Add confirmation message with transcript
+          const confirmationMessage: ConversationMessage = {
+            id: `msg-${Date.now()}`,
+            role: 'assistant',
+            content: `✅ **Plan Applied Successfully**\n\n**${plan.name}** has been executed. The following integration webhooks would be triggered in a real Stratosphere deployment:`,
+            timestamp: new Date(),
+            transcript: transcript
+          };
           
           return {
             ...newState,
             appliedPlans: updatedPlans,
+            conversation: [...newState.conversation, confirmationMessage],
           };
         });
       },
@@ -244,6 +280,12 @@ export const useOpsStore = create<OpsState>()(
         }));
       },
 
+      addAppliedPlan: (plan) => {
+        set((state) => ({
+          appliedPlans: [...state.appliedPlans, plan],
+        }));
+      },
+
       updateFlightStatus: (flightId: string, status: Flight['status']) => {
         set((state) => ({
           flights: state.flights.map((flight) =>
@@ -257,6 +299,178 @@ export const useOpsStore = create<OpsState>()(
           crews: state.crews.map((crew) =>
             crew.id === crewId ? { ...crew, assignedPairingId: pairingId } : crew
           ),
+        }));
+      },
+
+      simulatePlan: (planId: string, planName: string) => {
+        const state = get();
+        const now = new Date();
+        
+        // Generate webhook entries based on plan type
+        const webhooks: WebhookEntry[] = [];
+        
+        if (planName.toLowerCase().includes('crew')) {
+          webhooks.push(
+            {
+              id: `webhook-${Date.now()}-1`,
+              method: 'POST',
+              endpoint: '/webhooks/crew-rostered',
+              payload: {
+                crewId: 'FO-1247',
+                flightId: 'AC302',
+                assignment: 'First Officer',
+                timestamp: now.toISOString(),
+                changes: {
+                  previousCrew: null,
+                  newCrew: {
+                    id: 'FO-1247',
+                    name: 'Jane Doe',
+                    qualifications: ['B737'],
+                    base: 'YVR'
+                  }
+                }
+              },
+              timestamp: new Date(now.getTime() + 1000),
+              status: 'pending'
+            },
+            {
+              id: `webhook-${Date.now()}-2`,
+              method: 'PATCH',
+              endpoint: '/webhooks/flight-updated',
+              payload: {
+                flightId: 'AC302',
+                changes: {
+                  departureTime: '15:15',
+                  delay: 45,
+                  status: 'BOARDING',
+                  crewAssigned: true
+                },
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 2000),
+              status: 'pending'
+            }
+          );
+        } else if (planName.toLowerCase().includes('schedule')) {
+          webhooks.push(
+            {
+              id: `webhook-${Date.now()}-1`,
+              method: 'PUT',
+              endpoint: '/webhooks/schedule-updated',
+              payload: {
+                flightId: 'AC302',
+                changes: {
+                  departureTime: '17:00',
+                  delay: 120,
+                  status: 'DELAYED',
+                  reason: 'Schedule adjustment'
+                },
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 1000),
+              status: 'pending'
+            },
+            {
+              id: `webhook-${Date.now()}-2`,
+              method: 'POST',
+              endpoint: '/webhooks/passenger-notification',
+              payload: {
+                flightId: 'AC302',
+                passengers: 180,
+                notificationType: 'delay',
+                newDepartureTime: '17:00',
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 2000),
+              status: 'pending'
+            }
+          );
+        } else if (planName.toLowerCase().includes('aircraft') || planName.toLowerCase().includes('swap')) {
+          webhooks.push(
+            {
+              id: `webhook-${Date.now()}-1`,
+              method: 'POST',
+              endpoint: '/webhooks/aircraft-swapped',
+              payload: {
+                flightId: 'AC302',
+                changes: {
+                  previousTail: 'C-GACA',
+                  newTail: 'C-GACB',
+                  swapReason: 'Crew availability',
+                  estimatedDelay: 90
+                },
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 1000),
+              status: 'pending'
+            },
+            {
+              id: `webhook-${Date.now()}-2`,
+              method: 'PATCH',
+              endpoint: '/webhooks/flight-updated',
+              payload: {
+                flightId: 'AC302',
+                changes: {
+                  tailId: 'C-GACB',
+                  departureTime: '16:30',
+                  delay: 90,
+                  status: 'AIRCRAFT_CHANGE'
+                },
+                timestamp: now.toISOString()
+              },
+              timestamp: new Date(now.getTime() + 2000),
+              status: 'pending'
+            }
+          );
+        }
+
+        const transcript: IntegrationTranscript = {
+          id: `transcript-${Date.now()}`,
+          planId,
+          planName,
+          webhooks,
+          isCollapsed: false,
+          hasAcknowledged: false
+        };
+
+        return transcript;
+      },
+
+      toggleTranscriptCollapse: (transcriptId: string) => {
+        set((state) => ({
+          conversation: state.conversation.map((message) => {
+            if (message.transcript?.id === transcriptId) {
+              return {
+                ...message,
+                transcript: {
+                  ...message.transcript,
+                  isCollapsed: !message.transcript.isCollapsed
+                }
+              };
+            }
+            return message;
+          })
+        }));
+      },
+
+      simulateDownstreamAck: (transcriptId: string) => {
+        set((state) => ({
+          conversation: state.conversation.map((message) => {
+            if (message.transcript?.id === transcriptId) {
+              return {
+                ...message,
+                transcript: {
+                  ...message.transcript,
+                  hasAcknowledged: true,
+                  webhooks: message.transcript.webhooks.map(webhook => ({
+                    ...webhook,
+                    status: 'acknowledged' as const
+                  }))
+                }
+              };
+            }
+            return message;
+          })
         }));
       },
 

@@ -1,6 +1,6 @@
 import { IntentMatcher } from './matcher';
 import { ParsedIntent, IntentResponse } from './types';
-import { useOpsStore } from '@/stores/useOpsStore';
+import { useOpsStore, AppliedPlan } from '@/stores/useOpsStore';
 
 export class IntentHandler {
   private matcher: IntentMatcher;
@@ -1155,6 +1155,37 @@ export class IntentHandler {
           actions: [],
           confidence: 1,
         });
+        break;
+
+      case 'apply_plan':
+        // Create a dummy plan and apply it
+        const dummyPlan: AppliedPlan = {
+          id: `plan-${Date.now()}`,
+          name: 'Plan A: Crew Replacement',
+          description: 'Assign standby FO to replace unavailable crew member',
+          appliedAt: new Date(),
+          status: 'pending',
+          affectedFlights: ['AC302'],
+          affectedCrews: ['FO-1247'],
+          changes: {
+            flightStatus: 'BOARDING',
+            crewAssignments: {
+              'FO-1247': ['AC302']
+            }
+          }
+        };
+
+        // Add the plan to applied plans first
+        store.addAppliedPlan(dummyPlan);
+
+        // Add the plan to applied plans
+        store.addConversationMessage({
+          role: 'assistant',
+          content: `🚀 **Applying Plan A: Crew Replacement**\n\nExecuting crew assignment and schedule adjustments...`,
+        });
+
+        // Apply the plan (this will generate the transcript)
+        store.applyPlan(dummyPlan.id);
         break;
 
       default:

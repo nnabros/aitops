@@ -6,6 +6,7 @@ import { intentHandler } from '@/lib/intent';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { IntegrationTranscriptPanel } from '@/components/IntegrationTranscript';
 import { clsx } from 'clsx';
 import { debounce } from '@/lib/utils';
 
@@ -221,6 +222,11 @@ export function ChatPane() {
                       </div>
                     </div>
                   </div>
+                )}
+
+                {/* Integration Transcript Panel */}
+                {message.role === 'assistant' && message.transcript && (
+                  <IntegrationTranscriptPanel transcript={message.transcript} />
                 )}
 
                 {/* Action Buttons - Inside message container for better visibility */}
