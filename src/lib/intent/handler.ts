@@ -1175,6 +1175,9 @@ export class IntentHandler {
           }
         };
 
+        // Generate transcript directly
+        const transcript = store.simulatePlan(dummyPlan.id, dummyPlan.name);
+
         // Add the plan to applied plans first
         store.addAppliedPlan(dummyPlan);
 
@@ -1184,7 +1187,14 @@ export class IntentHandler {
           content: `🚀 **Applying Plan A: Crew Replacement**\n\nExecuting crew assignment and schedule adjustments...`,
         });
 
-        // Apply the plan (this will generate the transcript)
+        // Add the success message with transcript
+        store.addConversationMessage({
+          role: 'assistant',
+          content: `✅ **Plan Applied Successfully**\n\n**${dummyPlan.name}** has been executed. The following integration webhooks would be triggered in a real Stratosphere deployment:`,
+          transcript: transcript
+        });
+
+        // Apply the plan changes
         store.applyPlan(dummyPlan.id);
         break;
 
