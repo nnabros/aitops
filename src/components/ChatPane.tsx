@@ -160,7 +160,6 @@ export function ChatPane() {
         <div className="flex flex-wrap gap-2">
           {[
             "we lost FO on AC302",
-            "check crew legality", 
             "show impact analysis",
             "find replacement crew",
             "tail assignment needed",

@@ -145,7 +145,7 @@ export const useOpsStore = create<OpsState>()(
           role: 'assistant',
           content: 'Welcome to the Stratosphere DoO Integration Demo! This simulation showcases how your existing systems can be unified through our data layer for streamlined operations management. I can help you explore integrated flight monitoring, crew management, and disruption handling. What would you like to see?',
           timestamp: new Date(),
-          suggestions: ['Show at-risk flights', 'Check crew legality', 'Review active disruptions', 'Weather updates'],
+          suggestions: ['Show at-risk flights', 'Review active disruptions', 'Weather updates'],
         }
       ],
       appliedPlans: [],
@@ -165,7 +165,7 @@ export const useOpsStore = create<OpsState>()(
               role: 'assistant',
               content: 'Stratosphere integration demo data has been reset to simulation values. This demonstrates how your systems would appear when integrated through our data layer. What would you like to explore?',
               timestamp: new Date(),
-              suggestions: ['Show at-risk flights', 'Check crew legality', 'Review active disruptions'],
+              suggestions: ['Show at-risk flights', 'Review active disruptions'],
             }
           ],
           appliedPlans: [],
