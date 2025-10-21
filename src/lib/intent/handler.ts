@@ -57,32 +57,17 @@ export class IntentHandler {
   }
 
   /**
-   * Add bot message to chat with cognitive-load design
+   * Add bot message to chat
    */
   private addBotMessage(response: IntentResponse): void {
     const store = useOpsStore.getState();
     
-    // Add cognitive meter chip to the message
-    const cognitiveSteps = this.calculateCognitiveSteps(response);
-    const cognitiveContent = response.messageText + `\n\n🧠 **Cognitive Load Reduced:** ${cognitiveSteps} fewer decision steps vs. fragmented workflow`;
-    
     store.addConversationMessage({
       role: 'assistant',
-      content: cognitiveContent,
+      content: response.messageText,
       suggestions: response.actions.map(action => action.label),
       hasDetails: !!response.visuals,
     });
-  }
-
-  /**
-   * Calculate cognitive steps reduced (dummy implementation)
-   */
-  private calculateCognitiveSteps(response: IntentResponse): number {
-    // Dummy calculation based on response complexity
-    const baseSteps = 5;
-    const actionBonus = response.actions.length * 2;
-    const visualBonus = response.visuals ? 3 : 0;
-    return baseSteps + actionBonus + visualBonus;
   }
 
   /**

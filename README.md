@@ -1,6 +1,6 @@
 # Stratosphere DoO Integration Demo
 
-A presales demonstration of how airlines can integrate their existing Day-of-Operations systems into the Stratosphere data layer for unified operations management. This simulation showcases the power of API-driven integration, real-time data unification, and cognitive load reduction through intelligent automation.
+A presales demonstration of how airlines can integrate their existing Day-of-Operations systems into the Stratosphere data layer for unified operations management. This simulation showcases the power of API-driven integration, real-time data unification, and intelligent automation.
 
 ## 🎯 Integration Demo Purpose
 
@@ -9,7 +9,7 @@ This application demonstrates how Stratosphere's integration capabilities can tr
 - **System Unification**: Connect existing FIDS, crew management, maintenance, and weather systems through our unified API layer
 - **Real-time Integration**: Live data streaming from multiple sources into a single, coherent operational view
 - **Extensible Architecture**: Easy integration with your existing tools via our comprehensive API ecosystem
-- **Cognitive Load Reduction**: Transform complex multi-system workflows into simple conversational interfaces
+- **Intelligent Automation**: Transform complex multi-system workflows into simple conversational interfaces
 - **Simulation Environment**: All data is simulated for demonstration purposes - no operational systems connected
 
 ## 🏗️ Architecture
@@ -54,33 +54,6 @@ This application demonstrates how Stratosphere's integration capabilities can tr
 
 4. **Open your browser**:
    Navigate to [http://localhost:3000](http://localhost:3000)
-
-## 🧠 Cognitive Load Reduction Principles
-
-### 1. Conversational Interface
-Instead of navigating through multiple screens and forms, users interact with a single AI assistant that understands context and can:
-- Answer questions about system status
-- Provide explanations for alerts
-- Suggest actions based on current conditions
-- Maintain conversation history
-
-### 2. Progressive Disclosure
-Information is revealed in layers:
-- **Overview**: High-level system health at a glance
-- **Details**: Click through to specific metrics or alerts
-- **Context**: AI assistant provides relevant information based on current view
-
-### 3. Context Persistence
-- Application state persists across navigation
-- Chat history maintains conversation context
-- User preferences and view states are remembered
-- Real-time updates don't disrupt user workflow
-
-### 4. Visual Hierarchy
-- Critical information (alerts, errors) prominently displayed
-- Color coding for quick status recognition
-- Consistent iconography and typography
-- Responsive design for different screen sizes
 
 ## 🎮 Demo Features
 

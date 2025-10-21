@@ -209,22 +209,6 @@ export function ChatPane() {
                 )}>
                   {message.content}
                 </div>
-                {/* Cognitive Meter Chip for bot messages */}
-                {message.role === 'assistant' && message.content.includes('Cognitive Load Reduced:') && (
-                  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">
-                        🧠 Cognitive Load Reduced
-                      </span>
-                      <div className="flex items-center gap-1">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-xs text-gray-600 dark:text-gray-400">
-                          Streamlined decision flow
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
 
                 {/* Integration Transcript Panel */}
                 {message.role === 'assistant' && message.transcript && (
