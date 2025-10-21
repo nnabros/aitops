@@ -30,6 +30,20 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     confidence: 0.95,
   },
   {
+    keywords: ['maintenance', 'hold', 'mro', 'defer', 'tail', 'swap'],
+    synonyms: ['maintenance hold', 'mro flag', 'maintenance defer', 'tail swap options', 'show maintenance hold options'],
+    patterns: [
+      /show.*maintenance.*hold.*option/i,
+      /maintenance.*hold.*option/i,
+      /mro.*flag/i,
+      /maintenance.*defer/i,
+      /maintenance.*hold/i,
+      /tail.*swap.*option/i,
+    ],
+    intent: 'MAINTENANCE_HOLD',
+    confidence: 0.95,
+  },
+  {
     keywords: ['crew', 'legality', 'duty', 'hours', 'limit'],
     synonyms: ['crew legality', 'duty hours', 'crew limits', 'fatigue', 'rest'],
     patterns: [
