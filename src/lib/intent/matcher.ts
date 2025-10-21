@@ -355,7 +355,7 @@ export class IntentMatcher {
           id: 'test_transcript',
           label: 'Test Transcript',
           type: 'primary',
-          action: 'apply_plan',
+          action: 'test_transcript',
         },
       ],
       confidence: 0.95,

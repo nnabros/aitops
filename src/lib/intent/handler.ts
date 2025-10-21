@@ -1198,6 +1198,17 @@ export class IntentHandler {
         store.applyPlan(dummyPlan.id);
         break;
 
+      case 'test_transcript':
+        // Direct transcript test - no plan needed
+        const testTranscript = store.simulatePlan('test-plan', 'Test Plan: Crew Replacement');
+        
+        store.addConversationMessage({
+          role: 'assistant',
+          content: `✅ **Test Transcript Generated**\n\nThis shows what webhook calls would be made in a real Stratosphere integration:`,
+          transcript: testTranscript
+        });
+        break;
+
       default:
         this.addBotMessage({
           messageText: `Processing ${actionId.replace('_', ' ')}... Please wait while I gather the information.`,
