@@ -997,6 +997,48 @@ export class IntentHandler {
         });
         break;
 
+      case 'view_trend_details':
+        this.addBotMessage({
+          messageText: `📊 **Detailed Trend Analysis**\n\n**Performance Metrics (7-day trend):**\n• **On-Time Performance**: 89.2% → 87.8% (↓1.4%)\n• **Average Delay**: 12.5min → 15.7min (↑3.2min)\n• **Cancellation Rate**: 0.8% → 1.2% (↑0.4%)\n\n**Weather Correlation Analysis:**\n• **High Impact Days**: 3 days with >20min delays\n• **Weather Factor**: 65% of delays weather-related\n• **Peak Hours**: 14:00-18:00 most affected\n\n**Crew Availability Trends:**\n• **Standby Pool**: 12 → 8 available crew\n• **Fatigue Risk**: 15% → 22% increase\n• **Base Coverage**: YVR stable, YYZ declining\n\n**Operational Insights:**\n• Weather patterns show seasonal correlation\n• Crew scheduling needs optimization\n• Peak hour capacity constraints identified`,
+          actions: [
+            {
+              id: 'export_trend_report',
+              label: 'Export Trend Report',
+              type: 'primary',
+              action: 'export_trend_report',
+            },
+            {
+              id: 'schedule_optimization',
+              label: 'Schedule Optimization',
+              type: 'secondary',
+              action: 'schedule_optimization',
+            },
+          ],
+          confidence: 1,
+        });
+        break;
+
+      case 'generate_forecast':
+        this.addBotMessage({
+          messageText: `🔮 **Operational Forecast Generated**\n\n**Next 7 Days Prediction:**\n• **On-Time Performance**: 86.5% (±2.1%)\n• **Average Delay**: 16.8min (±4.2min)\n• **Cancellation Risk**: 1.8% (±0.6%)\n\n**Weather Forecast Impact:**\n• **Day 2-3**: Thunderstorm risk (High delay probability)\n• **Day 5-6**: Clear conditions (Optimal performance)\n• **Day 7**: Fog potential (Moderate delays)\n\n**Crew Availability Forecast:**\n• **Standby Pool**: 6-9 available crew\n• **Fatigue Risk**: 18-25% range\n• **Critical Period**: Day 4-5 (Low availability)\n\n**Recommended Actions:**\n• Pre-position standby crew for Day 2-3\n• Optimize Day 5-6 for catch-up operations\n• Monitor fog conditions Day 7\n• Consider crew rotation adjustments\n\n**Confidence Level**: 78% (Based on historical patterns + weather data)`,
+          actions: [
+            {
+              id: 'apply_forecast_recommendations',
+              label: 'Apply Forecast Recommendations',
+              type: 'primary',
+              action: 'apply_forecast_recommendations',
+            },
+            {
+              id: 'export_forecast_report',
+              label: 'Export Forecast Report',
+              type: 'secondary',
+              action: 'export_forecast_report',
+            },
+          ],
+          confidence: 1,
+        });
+        break;
+
       case 'view_detailed_metrics':
         this.addBotMessage({
           messageText: '📊 **Detailed Metrics** - Comprehensive performance metrics and KPIs:\n\n• **On-time Performance**: 82% (target: 85%)\n• **Average Delay**: 31 minutes (target: <30 min)\n• **Customer Satisfaction**: 4.2/5',
