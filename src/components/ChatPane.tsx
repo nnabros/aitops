@@ -175,6 +175,23 @@ export function ChatPane() {
               {suggestion}
             </Button>
           ))}
+          {/* Direct Test Button */}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const store = useOpsStore.getState();
+              const testTranscript = store.simulatePlan('direct-test', 'Direct Test: Crew Replacement');
+              store.addConversationMessage({
+                role: 'assistant',
+                content: `🧪 **DIRECT TEST - Integration Transcript**\n\nThis is a direct test bypassing all intent handling. Here are the webhook calls:`,
+                transcript: testTranscript
+              });
+            }}
+            className="text-xs rounded-full border-green-200 hover:border-green-300 hover:bg-green-50 dark:border-green-800 dark:hover:border-green-700 dark:hover:bg-green-950/20 transition-all duration-200"
+          >
+            🧪 DIRECT TEST TRANSCRIPT
+          </Button>
         </div>
       </div>
 
