@@ -7,6 +7,7 @@ import { SourceBadge } from '@/components/SourceBadge';
 import { PlaceholderField } from '@/components/PlaceholderField';
 import { ClientOnly } from '@/components/ClientOnly';
 import { ExplainerCard } from '@/components/ExplainerCard';
+import { DataSource } from '@/stores/useDataLensesStore';
 import { clsx } from 'clsx';
 
 export function OpsBoard() {
@@ -132,7 +133,7 @@ export function OpsBoard() {
                     <div className="flex flex-wrap gap-1 justify-end">
                       {disruption.integrationSources ? (
                         disruption.integrationSources.map((source) => (
-                          <SourceBadge key={source} source={source} size="sm" />
+                          <SourceBadge key={source} source={source as DataSource} size="sm" />
                         ))
                       ) : (
                         <>
@@ -140,7 +141,7 @@ export function OpsBoard() {
                           {disruption.kind === 'WX' && <SourceBadge source="Weather" size="sm" />}
                           {disruption.kind === 'CREW_SICK' && <SourceBadge source="CrewSys" size="sm" />}
                           {(disruption.kind === 'MX' || disruption.kind === 'REA') && <SourceBadge source="MRO" size="sm" />}
-                          {disruption.kind === 'CUSTOMER_API' && <SourceBadge source="CustomerAPI" size="sm" />}
+                          {disruption.kind === 'CUSTOMER_API' && <SourceBadge source="AODB" size="sm" />}
                         </>
                       )}
                     </div>

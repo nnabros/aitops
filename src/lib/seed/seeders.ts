@@ -167,7 +167,8 @@ const generateDisruptions = (flights: Flight[]): Disruption[] => {
       MX: ['Minor maintenance issue detected', 'Aircraft inspection required', 'Hydraulic system check needed'],
       CREW_SICK: ['Captain reported ill', 'Flight attendant unavailable', 'Crew member delayed due to illness'],
       ATC: ['Air traffic control delays', 'Runway congestion', 'ATC ground stop'],
-      REA: ['Regulatory inspection required', 'Security screening delay', 'Customs processing delay']
+      REA: ['Regulatory inspection required', 'Security screening delay', 'Customs processing delay'],
+      CUSTOMER_API: ['Customer API integration triggered', 'Proprietary system alert', 'External system notification']
     };
     
     disruptions.push({

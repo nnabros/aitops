@@ -15,7 +15,7 @@ export interface WebhookEntry {
   id: string;
   method: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   endpoint: string;
-  payload: Record<string, any>;
+  payload: Record<string, unknown>;
   timestamp: Date;
   status: 'pending' | 'sent' | 'acknowledged';
 }
@@ -303,7 +303,6 @@ export const useOpsStore = create<OpsState>()(
       },
 
       simulatePlan: (planId: string, planName: string) => {
-        const state = get();
         const now = new Date();
         
         // Generate webhook entries based on plan type

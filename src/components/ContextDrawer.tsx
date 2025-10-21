@@ -14,7 +14,6 @@ export function ContextDrawer() {
   const drawerWidth = useOpsStore((state) => state.drawerWidth);
   const drawerPayload = useOpsStore((state) => state.drawerPayload);
   const closeDrawer = useOpsStore((state) => state.closeDrawer);
-  const hideDrawer = useOpsStore((state) => state.hideDrawer);
   const setDrawerWidth = useOpsStore((state) => state.setDrawerWidth);
   
   const [isResizing, setIsResizing] = useState(false);

@@ -8,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { IntegrationTranscriptPanel } from '@/components/IntegrationTranscript';
 import { clsx } from 'clsx';
-import { debounce } from '@/lib/utils';
 
 export function ChatPane() {
   const conversation = useOpsStore((state) => state.conversation);
@@ -21,37 +20,19 @@ export function ChatPane() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const debouncedIntentHandler = useCallback(
-    debounce((input: string) => {
-      intentHandler.handleUserText(input);
-    }, 300),
-    []
-  );
-
   useEffect(() => {
     scrollToBottom();
   }, [conversation]);
-
-  // Cleanup debounced function on unmount
-  useEffect(() => {
-    return () => {
-      // Cleanup any pending debounced calls
-      // The debounce function handles its own cleanup
-    };
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentInput.trim()) return;
 
-    // Use debounced intent handler to process the message
-    debouncedIntentHandler(currentInput);
+    // Process the message directly
+    intentHandler.handleUserText(currentInput);
     setCurrentInput('');
   };
 
-  const handleSuggestionClick = useCallback((suggestion: string) => {
-    setCurrentInput(suggestion);
-  }, []);
 
   const handleActionClick = useCallback((actionLabel: string) => {
     // Map action labels to action IDs for the intent handler
@@ -141,7 +122,7 @@ export function ChatPane() {
     intentHandler.handleActionClick(actionId);
   }, []);
 
-  const handleShowDetails = (_message: string) => {
+  const handleShowDetails = () => {
     intentHandler.handleActionClick('show_details');
   };
 
@@ -240,7 +221,7 @@ export function ChatPane() {
                       variant="ghost"
                       size="sm"
                       className="text-xs h-7 px-3 text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:text-blue-300 dark:hover:bg-blue-950/20 rounded-full transition-all duration-200"
-                      onClick={() => handleShowDetails(message.content)}
+                      onClick={() => handleShowDetails()}
                     >
                       Show impact / Details →
                     </Button>

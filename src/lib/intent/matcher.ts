@@ -119,7 +119,7 @@ export class IntentMatcher {
    * Generate response based on parsed intent
    */
   generateResponse(parsedIntent: ParsedIntent, contextCarryover?: string): IntentResponse {
-    const { intent, entities, confidence } = parsedIntent;
+    const { intent, entities } = parsedIntent;
 
     switch (intent) {
       case 'SHOW_IMPACT':
@@ -129,34 +129,16 @@ export class IntentMatcher {
         return this.generateCrewLegalityResponse(entities, contextCarryover);
       
       case 'RECOVER_FLIGHT':
-        return this.generateRecoverFlightResponse(entities, contextCarryover);
+        return this.generateRecoverFlightResponse(entities);
       
       case 'TAIL_ASSIGNMENT':
-        return this.generateTailAssignmentResponse(entities, contextCarryover);
+        return this.generateTailAssignmentResponse(entities);
       
       case 'HISTORICAL_COMPARE':
-        return this.generateHistoricalCompareResponse(entities, contextCarryover);
+        return this.generateHistoricalCompareResponse(entities);
       
       case 'OPS_SUMMARY':
-        return this.generateOpsSummaryResponse(entities, contextCarryover);
-      
-      case 'TEST_TRANSCRIPT':
-        return this.generateTestTranscriptResponse();
-      
-      case 'MAINTENANCE_HOLD':
-        return this.generateMaintenanceHoldResponse();
-      
-      case 'CREW_SICK_CALL':
-        return this.generateCrewSickCallResponse();
-      
-      case 'CUSTOMER_API_HOOK':
-        return this.generateCustomerApiHookResponse();
-      
-      case 'WEATHER_LENS_TOGGLE':
-        return this.generateWeatherLensToggleResponse();
-      
-      case 'CITY_WEATHER':
-        return this.generateCityWeatherResponse(entities);
+        return this.generateOpsSummaryResponse(entities);
       
       default:
         return {
@@ -210,7 +192,7 @@ export class IntentMatcher {
     };
   }
 
-  private generateCrewLegalityResponse(_entities: ParsedIntent['entities'], contextCarryover?: string): IntentResponse {
+  private generateCrewLegalityResponse(_entities: ParsedIntent['entities'], _contextCarryover?: string): IntentResponse {
     return {
       messageText: `**Crew Legality Check**\n\n• **Plan A:** Current crew legal (7.2/14hrs duty) ✅\n• **Plan B:** Standby crew available (3.1/14hrs duty) ✅\n• **Plan C:** Reposition crew (2.5hr delay, 8.8/14hrs duty) ⚠️\n\n*So that we maintain safety compliance while minimizing operational disruption.*`,
       actions: [
@@ -437,79 +419,6 @@ export class IntentMatcher {
         },
       ],
       confidence: 0.95,
-    };
-  }
-
-  private generateCityWeatherResponse(entities: ParsedIntent['entities']): IntentResponse {
-    // Extract city/airport code from the input
-    const input = entities.rawInput || '';
-    let cityCode = '';
-    let cityName = '';
-    
-    if (input.toLowerCase().includes('yvr')) {
-      cityCode = 'YVR';
-      cityName = 'Vancouver';
-    } else if (input.toLowerCase().includes('yyz')) {
-      cityCode = 'YYZ';
-      cityName = 'Toronto';
-    } else if (input.toLowerCase().includes('sfo')) {
-      cityCode = 'SFO';
-      cityName = 'San Francisco';
-    } else if (input.toLowerCase().includes('lax')) {
-      cityCode = 'LAX';
-      cityName = 'Los Angeles';
-    } else if (input.toLowerCase().includes('jfk')) {
-      cityCode = 'JFK';
-      cityName = 'New York';
-    } else {
-      cityCode = 'YVR';
-      cityName = 'Vancouver';
-    }
-
-    return {
-      messageText: `🌤️ **${cityName} (${cityCode}) Weather Conditions**\n\n**Current Conditions:**\n• **Temperature**: 18°C (64°F)\n• **Conditions**: Partly Cloudy\n• **Visibility**: 10 miles\n• **Wind**: 12 mph NW\n• **Humidity**: 65%\n• **Pressure**: 29.92 inHg\n\n**Forecast (Next 6 Hours):**\n• **14:00**: 19°C, Partly Cloudy\n• **16:00**: 20°C, Mostly Sunny\n• **18:00**: 18°C, Cloudy\n• **20:00**: 16°C, Light Rain\n• **22:00**: 14°C, Rain\n• **00:00**: 12°C, Heavy Rain\n\n**Operational Impact:**\n• **Departure Delays**: Low risk (0-15 min)\n• **Arrival Delays**: Moderate risk (15-30 min)\n• **Runway Conditions**: Good\n• **De-icing**: Not required\n\n**Weather Alert**: Thunderstorm warning issued for 18:00-22:00. Expect moderate delays during peak hours.`,
-      actions: [
-        {
-          id: 'check_departure_weather',
-          label: 'Check Departure Weather',
-          type: 'primary',
-          action: 'check_departure_weather',
-        },
-        {
-          id: 'check_arrival_weather',
-          label: 'Check Arrival Weather',
-          type: 'secondary',
-          action: 'check_arrival_weather',
-        },
-        {
-          id: 'assess_weather_delays',
-          label: 'Assess Weather Delays',
-          type: 'secondary',
-          action: 'assess_weather_delays',
-        },
-      ],
-      confidence: 0.95,
-    };
-  }
-
-  private generateWeatherLensToggleResponse(): IntentResponse {
-    return {
-      messageText: `🌤️ **Weather Lens Toggle Integration Story**\n\n**Multi-source Weather Integration:**\n• Weather + FlightOps + CrewSys integration\n• Toggling Weather lens off limits suggestions\n• Shows how source filtering affects recommendations\n\n**Integration Sources:** Weather, FlightOps, CrewSys\n**Webhook:** /webhooks/weather-alert`,
-      actions: [
-        {
-          id: 'toggle_weather_lens',
-          label: 'Toggle Weather Lens Off',
-          type: 'primary',
-          action: 'weather_lens_toggle',
-        },
-        {
-          id: 'show_weather_integration',
-          label: 'Show Weather Integration',
-          type: 'secondary',
-          action: 'weather_integration',
-        },
-      ],
-      confidence: 0.9,
     };
   }
 }

@@ -99,7 +99,7 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
       {/* Content */}
       {!transcript.isCollapsed && (
         <div className="p-4 space-y-3">
-          {transcript.webhooks.map((webhook, index) => (
+          {transcript.webhooks.map((webhook) => (
             <div 
               key={webhook.id}
               className="glass-panel-subtle rounded-lg overflow-hidden"
