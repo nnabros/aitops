@@ -104,22 +104,15 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
               key={webhook.id}
               className="border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden"
             >
-              {/* Webhook Header - Compact Single Line */}
+              {/* Webhook Header - Two Line Layout */}
               <div className="px-3 py-2 bg-gray-50 dark:bg-gray-700/30 border-b border-gray-200 dark:border-gray-600">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 mb-1">
                   <Badge className={`text-xs font-medium px-2 py-0.5 ${getMethodColor(webhook.method)}`}>
                     {webhook.method}
                   </Badge>
                   <code className="text-xs font-mono text-gray-700 dark:text-gray-300">
                     {webhook.endpoint}
                   </code>
-                  <Badge 
-                    variant="outline" 
-                    className={`text-xs font-medium px-2 py-0.5 ${getStatusColor(webhook.status)}`}
-                  >
-                    {getStatusIcon(webhook.status)}
-                    <span className="ml-1.5 capitalize">{webhook.status}</span>
-                  </Badge>
                   <Button
                     size="sm"
                     variant="ghost"
@@ -133,6 +126,15 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
                       <Copy className="h-3 w-3 text-gray-500" />
                     )}
                   </Button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge 
+                    variant="outline" 
+                    className={`text-xs font-medium px-2 py-0.5 ${getStatusColor(webhook.status)}`}
+                  >
+                    {getStatusIcon(webhook.status)}
+                    <span className="ml-1.5 capitalize">{webhook.status}</span>
+                  </Badge>
                 </div>
               </div>
 
