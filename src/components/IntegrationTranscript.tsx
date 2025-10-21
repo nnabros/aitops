@@ -29,13 +29,13 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
   const getStatusIcon = (status: WebhookEntry['status']) => {
     switch (status) {
       case 'pending':
-        return <Clock className="h-3 w-3 text-amber-500" />;
+        return <Clock className="h-3.5 w-3.5 text-amber-600" />;
       case 'sent':
-        return <Send className="h-3 w-3 text-blue-500" />;
+        return <Send className="h-3.5 w-3.5 text-blue-600" />;
       case 'acknowledged':
-        return <CheckCircle className="h-3 w-3 text-green-500" />;
+        return <CheckCircle className="h-3.5 w-3.5 text-green-600" />;
       default:
-        return <Clock className="h-3 w-3 text-gray-500" />;
+        return <Clock className="h-3.5 w-3.5 text-gray-600" />;
     }
   };
 
@@ -118,7 +118,7 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
                     className={`text-xs font-medium px-2 py-0.5 ${getStatusColor(webhook.status)}`}
                   >
                     {getStatusIcon(webhook.status)}
-                    <span className="ml-1 capitalize">{webhook.status}</span>
+                    <span className="ml-1.5 capitalize">{webhook.status}</span>
                   </Badge>
                   <Button
                     size="sm"
