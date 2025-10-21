@@ -71,26 +71,28 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
     <div className="mt-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow-sm">
       {/* Header */}
       <div 
-        className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-100 dark:border-gray-700"
+        className="p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-100 dark:border-gray-700"
         onClick={() => toggleTranscriptCollapse(transcript.id)}
       >
-        <div className="flex items-center gap-3">
-          {transcript.isCollapsed ? (
-            <ChevronRight className="h-4 w-4 text-gray-500" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-gray-500" />
-          )}
-          <div className="flex items-center gap-2">
-            <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200">
-              🔗 Simulated Integration Transcript
-            </h4>
-            <Badge variant="outline" className="text-xs px-2 py-0.5">
-              {transcript.webhooks.length} webhook{transcript.webhooks.length !== 1 ? 's' : ''}
-            </Badge>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {transcript.isCollapsed ? (
+              <ChevronRight className="h-4 w-4 text-gray-500" />
+            ) : (
+              <ChevronDown className="h-4 w-4 text-gray-500" />
+            )}
+            <div className="flex items-center gap-2">
+              <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200">
+                🔗 Simulated Integration Transcript
+              </h4>
+              <Badge variant="outline" className="text-xs px-2 py-0.5">
+                {transcript.webhooks.length} webhook{transcript.webhooks.length !== 1 ? 's' : ''}
+              </Badge>
+            </div>
           </div>
-        </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-          {transcript.planName}
+          <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+            {transcript.planName}
+          </div>
         </div>
       </div>
 
@@ -105,7 +107,7 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
               {/* Webhook Header */}
               <div className="px-4 py-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-600">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
                     <Badge className={`text-xs font-medium px-2 py-1 ${getMethodColor(webhook.method)}`}>
                       {webhook.method}
                     </Badge>
@@ -113,7 +115,7 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
                       {webhook.endpoint}
                     </code>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
                     <Badge 
                       variant="outline" 
                       className={`text-xs font-medium px-2 py-1 ${getStatusColor(webhook.status)}`}
