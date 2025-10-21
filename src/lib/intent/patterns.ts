@@ -86,6 +86,16 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     ],
     intent: 'OPS_SUMMARY',
     confidence: 0.8,
+  {
+    keywords: ['test', 'transcript', 'webhook'],
+    synonyms: ['test transcript', 'show webhook', 'test integration'],
+    patterns: [
+      /test.*transcript/i,
+      /show.*webhook/i,
+      /test.*integration/i,
+    ],
+    intent: 'TEST_TRANSCRIPT',
+    confidence: 0.95,
   },
 ];
 

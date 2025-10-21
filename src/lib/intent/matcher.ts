@@ -140,6 +140,9 @@ export class IntentMatcher {
       case 'OPS_SUMMARY':
         return this.generateOpsSummaryResponse(entities, contextCarryover);
       
+      case 'TEST_TRANSCRIPT':
+        return this.generateTestTranscriptResponse();
+      
       default:
         return {
           messageText: "I didn't understand that request. Could you rephrase?",
@@ -341,6 +344,21 @@ export class IntentMatcher {
         title: 'Operations Summary',
       },
       confidence: 0.8,
+    };
+  }
+
+  private generateTestTranscriptResponse(): IntentResponse {
+    return {
+      messageText: `🧪 **Integration Transcript Test**\n\nThis is a test of the webhook transcript feature. Click "Test Transcript" to see simulated integration webhooks.`,
+      actions: [
+        {
+          id: 'test_transcript',
+          label: 'Test Transcript',
+          type: 'primary',
+          action: 'apply_plan',
+        },
+      ],
+      confidence: 0.95,
     };
   }
 }
