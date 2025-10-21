@@ -128,6 +128,27 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     confidence: 0.95,
   },
   {
+    keywords: ['weather', 'city', 'airport', 'yvr', 'yyz', 'sfo', 'lax', 'jfk'],
+    synonyms: ['yvr weather', 'yyz weather', 'sfo weather', 'city weather', 'airport weather', 'weather details'],
+    patterns: [
+      /yvr.*weather/i,
+      /yyz.*weather/i,
+      /sfo.*weather/i,
+      /lax.*weather/i,
+      /jfk.*weather/i,
+      /.*weather.*yvr/i,
+      /.*weather.*yyz/i,
+      /.*weather.*sfo/i,
+      /.*weather.*lax/i,
+      /.*weather.*jfk/i,
+      /weather.*details/i,
+      /city.*weather/i,
+      /airport.*weather/i,
+    ],
+    intent: 'CITY_WEATHER',
+    confidence: 0.95,
+  },
+  {
     keywords: ['weather', 'lens', 'toggle', 'off', 'limit', 'suggestion'],
     synonyms: ['weather lens off', 'toggle weather lens', 'weather integration', 'weather source'],
     patterns: [

@@ -155,6 +155,9 @@ export class IntentMatcher {
       case 'WEATHER_LENS_TOGGLE':
         return this.generateWeatherLensToggleResponse();
       
+      case 'CITY_WEATHER':
+        return this.generateCityWeatherResponse(entities);
+      
       default:
         return {
           messageText: "I didn't understand that request. Could you rephrase?",
@@ -431,6 +434,58 @@ export class IntentMatcher {
           label: 'View Source Mapping',
           type: 'secondary',
           action: 'view_source_mapping',
+        },
+      ],
+      confidence: 0.95,
+    };
+  }
+
+  private generateCityWeatherResponse(entities: ParsedIntent['entities']): IntentResponse {
+    // Extract city/airport code from the input
+    const input = entities.rawInput || '';
+    let cityCode = '';
+    let cityName = '';
+    
+    if (input.toLowerCase().includes('yvr')) {
+      cityCode = 'YVR';
+      cityName = 'Vancouver';
+    } else if (input.toLowerCase().includes('yyz')) {
+      cityCode = 'YYZ';
+      cityName = 'Toronto';
+    } else if (input.toLowerCase().includes('sfo')) {
+      cityCode = 'SFO';
+      cityName = 'San Francisco';
+    } else if (input.toLowerCase().includes('lax')) {
+      cityCode = 'LAX';
+      cityName = 'Los Angeles';
+    } else if (input.toLowerCase().includes('jfk')) {
+      cityCode = 'JFK';
+      cityName = 'New York';
+    } else {
+      cityCode = 'YVR';
+      cityName = 'Vancouver';
+    }
+
+    return {
+      messageText: `🌤️ **${cityName} (${cityCode}) Weather Conditions**\n\n**Current Conditions:**\n• **Temperature**: 18°C (64°F)\n• **Conditions**: Partly Cloudy\n• **Visibility**: 10 miles\n• **Wind**: 12 mph NW\n• **Humidity**: 65%\n• **Pressure**: 29.92 inHg\n\n**Forecast (Next 6 Hours):**\n• **14:00**: 19°C, Partly Cloudy\n• **16:00**: 20°C, Mostly Sunny\n• **18:00**: 18°C, Cloudy\n• **20:00**: 16°C, Light Rain\n• **22:00**: 14°C, Rain\n• **00:00**: 12°C, Heavy Rain\n\n**Operational Impact:**\n• **Departure Delays**: Low risk (0-15 min)\n• **Arrival Delays**: Moderate risk (15-30 min)\n• **Runway Conditions**: Good\n• **De-icing**: Not required\n\n**Weather Alert**: Thunderstorm warning issued for 18:00-22:00. Expect moderate delays during peak hours.`,
+      actions: [
+        {
+          id: 'check_departure_weather',
+          label: 'Check Departure Weather',
+          type: 'primary',
+          action: 'check_departure_weather',
+        },
+        {
+          id: 'check_arrival_weather',
+          label: 'Check Arrival Weather',
+          type: 'secondary',
+          action: 'check_arrival_weather',
+        },
+        {
+          id: 'assess_weather_delays',
+          label: 'Assess Weather Delays',
+          type: 'secondary',
+          action: 'assess_weather_delays',
         },
       ],
       confidence: 0.95,
