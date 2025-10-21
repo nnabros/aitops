@@ -16,6 +16,20 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     confidence: 0.9,
   },
   {
+    keywords: ['crew', 'sick', 'call', 'reserve', 'pool', 'swap'],
+    synonyms: ['crew sick call', 'crew sick', 'sick call', 'crew reserve', 'reserve pool'],
+    patterns: [
+      /crew.*sick.*call/i,
+      /crew.*sick/i,
+      /sick.*call/i,
+      /crew.*reserve/i,
+      /reserve.*pool/i,
+      /crew.*swap/i,
+    ],
+    intent: 'CREW_SICK_CALL',
+    confidence: 0.95,
+  },
+  {
     keywords: ['crew', 'legality', 'duty', 'hours', 'limit'],
     synonyms: ['crew legality', 'duty hours', 'crew limits', 'fatigue', 'rest'],
     patterns: [
@@ -30,12 +44,11 @@ export const INTENT_PATTERNS: IntentPattern[] = [
     confidence: 0.9,
   },
   {
-    keywords: ['lost', 'missing', 'sick', 'recover', 'replacement'],
-    synonyms: ['lost fo', 'lost captain', 'crew sick', 'crew missing', 'find replacement'],
+    keywords: ['lost', 'missing', 'recover', 'replacement'],
+    synonyms: ['lost fo', 'lost captain', 'crew missing', 'find replacement'],
     patterns: [
       /lost.*fo/i,
       /lost.*captain/i,
-      /crew.*sick/i,
       /crew.*missing/i,
       /find.*replacement/i,
       /recover.*flight/i,
@@ -43,19 +56,6 @@ export const INTENT_PATTERNS: IntentPattern[] = [
       /missing.*crew/i,
     ],
     intent: 'RECOVER_FLIGHT',
-    confidence: 0.95,
-  },
-  {
-    keywords: ['crew', 'sick', 'call', 'reserve', 'pool', 'swap'],
-    synonyms: ['crew sick call', 'crew sick', 'sick call', 'crew reserve', 'reserve pool'],
-    patterns: [
-      /crew.*sick.*call/i,
-      /sick.*call/i,
-      /crew.*reserve/i,
-      /reserve.*pool/i,
-      /crew.*swap/i,
-    ],
-    intent: 'CREW_SICK_CALL',
     confidence: 0.95,
   },
   {
