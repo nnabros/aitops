@@ -69,7 +69,7 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
 
   return (
     <div className="mt-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow-sm">
-      {/* Header - Single Line Layout */}
+      {/* Header - Multi-line Layout */}
       <div 
         className="px-4 py-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-100 dark:border-gray-700"
         onClick={() => toggleTranscriptCollapse(transcript.id)}
@@ -81,14 +81,17 @@ export function IntegrationTranscriptPanel({ transcript }: IntegrationTranscript
             ) : (
               <ChevronDown className="h-4 w-4 text-gray-500" />
             )}
-            <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200">
-              🔗 Simulated Integration Transcript
-            </h4>
-            <Badge variant="outline" className="text-xs px-2 py-0.5">
-              {transcript.webhooks.length} webhook{transcript.webhooks.length !== 1 ? 's' : ''}
-            </Badge>
-            <span className="text-xs text-gray-500 dark:text-gray-400">•</span>
-            <span className="text-xs text-gray-500 dark:text-gray-400">{transcript.planName}</span>
+            <div>
+              <h4 className="font-semibold text-sm text-gray-800 dark:text-gray-200">
+                🔗 Simulated Integration Transcript
+              </h4>
+              <div className="flex items-center gap-2 mt-1">
+                <Badge variant="outline" className="text-xs px-2 py-0.5">
+                  {transcript.webhooks.length} webhook{transcript.webhooks.length !== 1 ? 's' : ''}
+                </Badge>
+                <span className="text-xs text-gray-500 dark:text-gray-400">{transcript.planName}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
