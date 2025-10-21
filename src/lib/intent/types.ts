@@ -6,7 +6,9 @@ export type IntentType =
   | 'RECOVER_FLIGHT' 
   | 'TAIL_ASSIGNMENT' 
   | 'HISTORICAL_COMPARE' 
-  | 'OPS_SUMMARY';
+  | 'OPS_SUMMARY'
+  | 'CITY_WEATHER'
+  | 'WEATHER_LENS_TOGGLE';
 
 export interface IntentResponse {
   messageText: string;
