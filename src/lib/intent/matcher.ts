@@ -146,6 +146,9 @@ export class IntentMatcher {
       case 'MAINTENANCE_HOLD':
         return this.generateMaintenanceHoldResponse();
       
+      case 'CREW_SICK_CALL':
+        return this.generateCrewSickCallResponse();
+      
       case 'CUSTOMER_API_HOOK':
         return this.generateCustomerApiHookResponse();
       
@@ -365,6 +368,27 @@ export class IntentMatcher {
           label: 'Test Transcript',
           type: 'primary',
           action: 'test_transcript',
+        },
+      ],
+      confidence: 0.95,
+    };
+  }
+
+  private generateCrewSickCallResponse(): IntentResponse {
+    return {
+      messageText: `👨‍✈️ **Crew Sick Call Integration Story**\n\n**CrewSys + Reserve Pool Integration Scenario:**\n• Crew member reports sick\n• Stratosphere offers swap vs. reserve options\n• Shows simulated POST /webhooks/crew-reassign\n\n**Integration Sources:** CrewSys, Reserve Pool\n**Webhook:** /webhooks/crew-reassign`,
+      actions: [
+        {
+          id: 'offer_crew_swap',
+          label: 'Offer Crew Swap',
+          type: 'primary',
+          action: 'crew_sick_call',
+        },
+        {
+          id: 'assign_reserve_crew',
+          label: 'Assign Reserve Crew',
+          type: 'secondary',
+          action: 'assign_reserve',
         },
       ],
       confidence: 0.95,

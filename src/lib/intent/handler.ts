@@ -1205,6 +1205,17 @@ export class IntentHandler {
         });
         break;
 
+      case 'crew_sick_call':
+        // Crew Sick Call integration story
+        const crewSickTranscript = store.simulatePlan('crew-sick-call', 'Crew Sick Call: CrewSys + Reserve Pool Integration');
+        
+        store.addConversationMessage({
+          role: 'assistant',
+          content: `👨‍✈️ **Crew Sick Call Options Generated**\n\n**CrewSys Integration:** Crew member reports sick\n**Reserve Pool Options:** Available standby crew with proper qualifications\n**Integration Sources:** CrewSys, Reserve Pool\n\nSimulated webhook calls for crew reassignment:`,
+          transcript: crewSickTranscript
+        });
+        break;
+
       case 'customer_api_hook':
         // Customer API Hook integration story
         const customerApiTranscript = store.simulatePlan('customer-api-hook', 'Customer API Hook: Proprietary Source Mapping');
