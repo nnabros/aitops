@@ -155,20 +155,11 @@ export function ContextDrawer() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={hideDrawer}
-                className="h-8 w-8 p-0 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
-                title="Hide drawer"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
                 onClick={closeDrawer}
                 className="h-8 w-8 p-0 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
-                title="Close content"
+                title="Close drawer"
               >
-                ×
+                <X className="h-4 w-4" />
               </Button>
             </div>
           </div>

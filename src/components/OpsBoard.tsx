@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { SourceBadge } from '@/components/SourceBadge';
 import { PlaceholderField } from '@/components/PlaceholderField';
 import { ClientOnly } from '@/components/ClientOnly';
+import { ExplainerCard } from '@/components/ExplainerCard';
 import { clsx } from 'clsx';
 
 export function OpsBoard() {
@@ -59,14 +60,17 @@ export function OpsBoard() {
   };
 
   return (
-    <div className="flex-1 bg-gradient-to-br from-gray-50/50 to-white dark:from-gray-900/50 dark:to-gray-950 p-6 overflow-y-auto">
+    <div className="h-full bg-gradient-to-br from-gray-50/50 to-white dark:from-gray-900/50 dark:to-gray-950 p-6 overflow-y-auto">
       <div className="space-y-8">
         {/* Modern Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Unified Operations Dashboard
-            </h1>
+            <div className="flex items-center gap-3">
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Unified Operations Dashboard
+              </h1>
+              <ExplainerCard position="inline" />
+            </div>
             <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               Integrated view via Stratosphere data layer • Simulation • Dummy Data

@@ -5,7 +5,6 @@ import { TopBar } from './TopBar';
 import { ChatPane } from './ChatPane';
 import { OpsBoard } from './OpsBoard';
 import { ContextDrawer } from './ContextDrawer';
-import { ExplainerCard } from './ExplainerCard';
 
 export function ThreePaneLayout() {
   const theme = useLayoutStore((state) => state.theme);
@@ -36,9 +35,6 @@ export function ThreePaneLayout() {
           No real operational systems are connected. All data is dummy data for presales purposes only.
         </p>
       </div>
-      
-      {/* Explainer Card */}
-      <ExplainerCard />
     </div>
   );
 }

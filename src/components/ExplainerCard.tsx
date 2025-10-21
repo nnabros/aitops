@@ -6,18 +6,27 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { X, HelpCircle } from 'lucide-react';
 
-export function ExplainerCard() {
+interface ExplainerCardProps {
+  position?: 'fixed' | 'inline';
+}
+
+export function ExplainerCard({ position = 'fixed' }: ExplainerCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   if (!isOpen) {
+    const buttonClass = position === 'fixed' 
+      ? "fixed top-16 right-4 z-50 h-10 w-10 p-0 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg"
+      : "h-8 w-8 p-0 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-sm";
+    
     return (
       <Button
         variant="ghost"
         size="sm"
         onClick={() => setIsOpen(true)}
-        className="fixed top-16 right-4 z-50 h-10 w-10 p-0 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg"
+        className={buttonClass}
+        title="What Stratosphere Enables"
       >
-        <HelpCircle className="h-5 w-5" />
+        <HelpCircle className="h-4 w-4" />
       </Button>
     );
   }
